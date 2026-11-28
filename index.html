@@ -1,0 +1,2507 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta name="description" content="RANZ AM PREMIUM - Platform tools dan layanan digital.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RANZ AM PREMIUM">
+<meta property="og:title" content="RANZ AM PREMIUM">
+<meta property="og:description" content="Jelajahi berbagai fitur dan layanan RANZ AM PREMIUM.">
+<meta property="og:url" content="https://am.fallweb.my.id/">
+<meta property="og:image" content="https://am.fallweb.my.id/thumbnail.png">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RANZ AM PREMIUM">
+<meta name="twitter:description" content="Jelajahi berbagai fitur dan layanan RANZ AM PREMIUM.">
+<meta name="twitter:image" content="https://am.fallweb.my.id/thumbnail.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071326">
+<title>RANZ AM PREMIUM</title>
+<style>
+:root{color-scheme:dark;--bg:#071326;--panel:#0c1c33;--line:#213958;--blue:#54a5ff;--cyan:#75e2ff;--text:#edf6ff;--muted:#91a7c2;--green:#38d996}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#173e70 0,transparent 52%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+body:before{content:"RANZ   RANZ   RANZ";position:fixed;inset:0;display:grid;place-items:center;font-size:clamp(32px,8vw,100px);font-weight:900;letter-spacing:8px;color:#fff;opacity:.018;transform:rotate(-25deg);pointer-events:none;z-index:-1}
+*{scrollbar-width:thin;scrollbar-color:#28466b transparent}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1060px,calc(100% - 32px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #20334d}
+.brand{font-weight:950;letter-spacing:1.2px;font-size:18px;background:linear-gradient(90deg,#fff,#79bfff,#7fe7ff);background-clip:text;color:transparent}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:#8ea6c5}
+.pill{border:1px solid #2b4b70;background:#102541;border-radius:99px;padding:8px 13px;color:#b9d7f8;font-size:12px}
+.hero{text-align:center;padding:57px 0 28px}
+.eyebrow{display:inline-flex;border:1px solid #2a4f77;background:#0d2541;border-radius:99px;padding:6px 12px;color:#91d7ff;font-size:11px;letter-spacing:1.8px;font-weight:800}
+h1{font-size:clamp(31px,6vw,55px);line-height:1.08;letter-spacing:-1.7px;margin:20px 0 12px}
+.grad{background:linear-gradient(90deg,#fff,#70b8ff,#72e5ff);background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:570px;margin:0 auto}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(255px,.8fr);gap:18px;align-items:start;padding:16px 0 45px}
+.panel{background:linear-gradient(145deg,#0e2038f5,#09172af5);border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 16px 55px #0002}
+.panel h2{font-size:17px;margin:0 0 4px}
+.muted{color:var(--muted);font-size:13px}
+.label{display:block;font-size:12px;font-weight:750;color:#c5d9f0;margin:22px 0 8px}
+input,textarea{width:100%;background:#071528;border:1px solid #2a4261;border-radius:12px;padding:14px;color:white;outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #54a5ff18}
+textarea{min-height:108px;resize:vertical;overflow-wrap:anywhere}
+.btn{border:0;border-radius:12px;padding:14px 16px;font-weight:850;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.985)}
+.primary{width:100%;color:#061426;background:linear-gradient(100deg,#72b7ff,#7be4ff);box-shadow:0 7px 24px #46a5ff20}
+.secondary{color:#d6e9ff;background:#132b48;border:1px solid #294b71}
+.danger{color:#ffb9c3;background:#361b2b;border:1px solid #623448}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{display:none;margin-top:14px;border:1px solid #2b4a6d;border-radius:12px;padding:12px;font-size:13px;overflow-wrap:anywhere}
+.status.show{display:block}
+.status.error{border-color:#814052;color:#ffb5c1;background:#321724}
+.status.good{border-color:#246e59;color:#a8f4d8;background:#102c29}
+.steps{display:flex;gap:8px;margin-top:19px}
+.step{flex:1;text-align:center;padding:9px;border:1px solid #243c59;border-radius:10px;color:#8199b8;font-size:11px}
+.step.active{border-color:#468fd5;color:#a9dcff;background:#132d4b}
+.profile-top{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(140deg,#367fce,#65d6ee);color:#06162a;font-size:20px;font-weight:950}
+.profile-title{font-weight:850;display:block;line-height:1.2}
+.role{display:inline-block;margin-top:3px;border:1px solid #315778;color:#9ed5ff;background:#102a46;border-radius:6px;padding:2px 7px;font-size:10px;font-weight:900;letter-spacing:1px}
+.rule{height:1px;background:#203751;margin:20px 0}
+.quota{font-size:37px;font-weight:900;letter-spacing:-1px;margin-top:14px}
+.quota span{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+.meter{height:7px;border-radius:20px;background:#1b3049;overflow:hidden;margin:12px 0}
+.meter div{height:100%;width:0;background:linear-gradient(90deg,#468fff,#75e6ff);border-radius:20px;transition:width .4s}
+.info{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);margin:10px 0}
+.info b{color:#dcecff;text-align:right;overflow-wrap:anywhere}
+.vip{margin-top:18px;background:linear-gradient(115deg,#172d4b,#11243b);border:1px solid #36577b;border-radius:15px;padding:16px}
+.vip strong{display:block;font-size:14px}
+.vip p{font-size:12px;color:#a4bad4;margin:5px 0 13px}
+.vip .btn{width:100%}
+footer{border-top:1px solid #1d3049;padding:22px 0 30px;text-align:center;color:#6f87a6;font-size:11px}
+.modal{position:fixed;inset:0;background:#020916d9;backdrop-filter:blur(9px);z-index:10;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.dialog{width:min(440px,100%);max-height:90vh;overflow:auto;background:#0b1b30;border:1px solid #2c496c;border-radius:22px;padding:24px;box-shadow:0 30px 100px #0008;position:relative}
+.close{position:absolute;right:14px;top:12px;width:34px;height:34px;border:1px solid #29435f;border-radius:10px;background:#13263d;color:#d7eaff;font-size:20px}
+.dialog h2{font-size:21px;margin:8px 0}
+.dialog p{color:#9fb4ce;font-size:13px}
+.checkmark{margin:3px auto 15px;width:65px;height:65px;border:2px solid #3ddca0;border-radius:50%;display:grid;place-items:center;color:#3ddca0;font-size:35px;box-shadow:0 0 32px #3ddca022}
+.center{text-align:center}
+.qris{display:block;max-width:100%;width:300px;max-height:300px;object-fit:contain;margin:16px auto;border-radius:12px;background:#fff;padding:8px}
+.actions{display:grid;gap:10px;margin-top:16px}
+.price-summary{margin:16px 0;padding:15px;border:1px solid #29496d;border-radius:14px;background:#071629}
+.price-summary>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:13px}
+.price-summary span{color:#a4bad4}
+.price-summary strong{color:#eaf5ff;text-align:right}
+.price-summary .price-total{border-top:1px solid #29405b;margin-top:7px;padding-top:13px;font-size:15px}
+.price-summary .price-total strong{color:#7be4ff;font-size:18px}
+.qris{cursor:zoom-in}
+.qris-lightbox{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:#020712f2;backdrop-filter:blur(10px)}
+.qris-lightbox.open{display:flex}
+.qris-lightbox img{display:block;max-width:min(92vw,700px);max-height:84vh;object-fit:contain;border-radius:12px;background:white;padding:8px}
+.qris-lightbox button{position:absolute;right:18px;top:18px;width:44px;height:44px;border:1px solid #45617f;border-radius:12px;background:#102541;color:white;font-size:27px}
+.admin-link{display:block;text-align:center;margin-top:18px;color:#6e8bab;font-size:11px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding-top:40px}.panel{padding:19px}.layout aside{order:-1}header{height:66px}}
+
+/* Indikator status backend */
+#systemStatus{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+#systemStatus .status-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#facc15;box-shadow:0 0 8px currentColor}
+#systemStatus[data-status="online"]{color:#16a34a;border-color:#16a34a}
+#systemStatus[data-status="online"] .status-dot{background:#22c55e;color:#22c55e;animation:systemPulse 1.2s infinite}
+#systemStatus[data-status="offline"]{color:#ef4444;border-color:#ef4444}
+#systemStatus[data-status="offline"] .status-dot{background:#ef4444;color:#ef4444;animation:systemPulse .8s infinite}
+#systemStatus[data-status="checking"]{color:#ca8a04}
+@keyframes systemPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 currentColor}50%{opacity:.45;box-shadow:0 0 0 5px transparent}}
+@media(prefers-reduced-motion:reduce){#systemStatus .status-dot{animation:none!important}}
+
+
+/* RANZ Dynamic Island */
+.ranz-dynamic-island{position:fixed;top:10px;left:50%;transform:translate(-50%,0);z-index:1500;display:flex;flex-direction:column;align-items:center;gap:7px;transition:transform .25s ease,opacity .25s ease;pointer-events:none}
+.ranz-dynamic-island.hidden{transform:translate(-50%,-160%);opacity:0}
+.ranz-island-pill{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#080808;color:#fff;border:2px solid #333;border-radius:999px;box-shadow:0 4px 18px #0005;font:800 11px/1.2 system-ui;letter-spacing:1px;white-space:nowrap}
+.ranz-island-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+.ranz-gesture-line{width:42px;height:4px;border-radius:99px;background:#111;box-shadow:0 0 0 2px #ffffffb8}
+@media(prefers-reduced-motion:reduce){.ranz-dynamic-island{transition:none}}
+
+
+/* RANZ AI — RESTORE NEO BRUTALISM */
+body.neo .ranz-ai-workspace,
+body.neo .ranz-ai-main{background:#f4f6f9;color:#111}
+body.neo .ranz-ai-sidebar{background:#ffde00;border-right:3px solid #000}
+body.neo .ranz-ai-topbar{background:#0051ff;color:#fff;border-bottom:4px solid #000}
+body.neo .ranz-ai-topbar small{color:#fff}
+body.neo .ranz-ai-model{color:#000;background:#ffde00;border:3px solid #000;border-radius:8px}
+body.neo .ranz-ai-chatbox{background:#f4f6f9}
+body.neo .ranz-ai-chatbox .message .bubble{border:3px solid #000;box-shadow:4px 4px 0 #000;border-radius:12px}
+body.neo .ranz-ai-chatbox .message.ai .bubble{background:#fff;color:#111}
+body.neo .ranz-ai-chatbox .message.user .bubble{background:#dce8ff;color:#111}
+body.neo .ranz-ai-compose-wrap{background:#f4f6f9}
+body.neo .ranz-ai-compose{border:4px solid #000!important;border-radius:14px!important;box-shadow:5px 5px 0 #000!important}
+body.neo .ranz-ai-compose textarea{max-height:120px;resize:none;overflow-y:auto}
+body.neo .ranz-ai-attach{border:3px solid #000;border-radius:9px;background:#ffde00}
+body.neo .ranz-ai-compose .send-btn{border:3px solid #000;border-radius:9px;box-shadow:3px 3px 0 #000;background:#ff3366}
+
+
+/* NEO AI HEADER CHAT BAR */
+body.neo #neoAI{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
+body.neo #neoAI.ai-fullscreen{background:#f4f6f9!important}
+body.neo .ranz-ai-workspace{height:100dvh;width:100%;display:flex;background:#f4f6f9;color:#111;overflow:hidden}
+body.neo .ranz-ai-main{min-width:0;min-height:0;flex:1;display:flex;flex-direction:column;background:#f4f6f9}
+body.neo .ranz-ai-topbar{height:66px;flex:0 0 66px;background:#0051ff;color:#fff;border-bottom:4px solid #000;display:flex;align-items:center;gap:12px;padding:0 14px}
+body.neo .ranz-ai-topbar strong{font-size:18px;font-weight:900}
+body.neo .ranz-ai-topbar small{color:#fff}
+body.neo .ranz-ai-model{margin-left:auto;color:#000;background:#ffde00;border:3px solid #000;border-radius:8px;padding:6px;font-size:11px;font-weight:900}
+body.neo .ranz-ai-new{background:#ffde00;color:#000;border:3px solid #000;border-radius:9px;padding:8px;font-weight:900;box-shadow:3px 3px 0 #000;white-space:nowrap}
+body.neo .ranz-ai-chatbox{width:100%;max-width:850px;margin:0 auto;flex:1;min-height:0;padding:20px 14px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:18px;background:#f4f6f9}
+body.neo .ranz-ai-chatbox .message{display:flex;width:fit-content;max-width:85%;align-self:flex-start}
+body.neo .ranz-ai-chatbox .message.ai{align-self:flex-start;width:fit-content;max-width:85%}
+body.neo .ranz-ai-chatbox .message .bubble{box-sizing:border-box;border:3px solid #000;box-shadow:4px 4px 0 #000;border-radius:12px;padding:12px 14px;line-height:1.5;overflow-wrap:anywhere}
+body.neo .ranz-ai-chatbox .message.ai .bubble{background:#fff;color:#000}
+body.neo .ranz-ai-chatbox .message.user{align-self:flex-end}
+body.neo .ranz-ai-chatbox .message.user .bubble{background:#0051ff;color:#fff}
+body.neo .ranz-ai-compose-wrap{width:100%;max-width:900px;margin:0 auto;padding:10px 12px 8px;background:#fff;border-top:4px solid #000}
+body.neo .ranz-ai-compose{box-sizing:border-box;border:0!important;border-radius:0!important;padding:4px!important;gap:10px!important;background:#fff!important;box-shadow:none!important}
+body.neo .ranz-ai-compose textarea{flex:1;min-width:0;max-height:120px;resize:none;overflow-y:auto;border:3px solid #000!important;border-radius:10px!important;background:#f4f6f9!important;padding:11px!important}
+body.neo .ranz-ai-attach{border:3px solid #000;border-radius:9px;background:#ffde00}
+body.neo .ranz-ai-compose .send-btn{width:48px;height:48px;border:3px solid #000;border-radius:10px;box-shadow:3px 3px 0 #000;background:#ff3366}
+body.neo .ranz-ai-disclaimer{background:#fff;color:#555;text-align:center}
+@media(max-width:650px){
+ body.neo .ranz-ai-topbar{padding:0 8px;gap:7px}
+ body.neo .ranz-ai-model{display:none}
+ body.neo .ranz-ai-new{margin-left:auto;padding:7px;font-size:12px}
+ body.neo .ranz-ai-chatbox{padding:14px 10px 22px}
+ body.neo .ranz-ai-chatbox .message,body.neo .ranz-ai-chatbox .message.ai{max-width:92%}
+}
+
+
+/* RANZ AI: batasi bubble dan kode panjang tanpa mengubah desain */
+body.neo #neoChat{min-width:0;width:100%;box-sizing:border-box}
+body.neo #neoChat .message{width:fit-content;max-width:88%;min-width:0;flex:0 1 auto}
+body.neo #neoChat .message .bubble{box-sizing:border-box;max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:normal}
+body.neo #neoChat .message.ai .bubble{max-width:100%;min-width:0}
+body.neo #neoChat .bubble pre{display:block;max-width:100%;min-width:0;overflow-x:auto;white-space:pre;overscroll-behavior-x:contain}
+body.neo #neoChat .bubble pre code{white-space:pre;overflow-wrap:normal;word-break:normal}
+body.neo #neoChat .bubble.ai-rich{overflow-wrap:anywhere}
+
+
+
+#ranzToolsPopup {
+  position:fixed; inset:0; z-index:10050;
+  display:none; align-items:center; justify-content:center;
+  padding:22px; box-sizing:border-box;
+  background:rgba(10,12,25,.68);
+  backdrop-filter:blur(0);
+}
+#ranzToolsPopup.open {
+  display:flex;
+  animation:ranzToolsBackdrop .4s ease forwards;
+}
+#ranzToolsPopup .tools-popup-card {
+  position:relative;
+  width:min(420px,100%); padding:38px 24px 32px;
+  box-sizing:border-box; text-align:center;
+  background:linear-gradient(135deg,#fff 0%,#f4f7ff 45%,#fff0f6 100%);
+  color:#171717; border:2px solid #fff;
+  border-radius:25px;
+  box-shadow:0 0 0 1px rgba(20,20,40,.12),0 20px 65px rgba(0,0,0,.28);
+  opacity:0; transform:translateY(65px) scale(.72) rotateX(15deg);
+}
+#ranzToolsPopup.open .tools-popup-card {
+  animation:ranzToolsCardIn .75s cubic-bezier(.18,.89,.32,1.28) forwards;
+}
+#ranzToolsPopup .tools-popup-close {
+  position:absolute; top:12px; right:13px;
+  width:36px; height:36px; border:2px solid #222;
+  border-radius:50%; background:linear-gradient(145deg,#fff,#e9e9f5);
+  color:#171717; font-size:25px; font-weight:900;
+  line-height:1; cursor:pointer;
+  box-shadow:2px 3px 0 #222;
+  transition:transform .2s,background .2s;
+}
+#ranzToolsPopup .tools-popup-close:active {
+  transform:scale(.88) rotate(90deg);
+}
+#ranzToolsPopup .tools-popup-x {
+  width:82px; height:82px; margin:0 auto 22px;
+  display:flex; align-items:center; justify-content:center;
+  border:4px solid #171717; border-radius:50%;
+  background:linear-gradient(135deg,#ff668d,#ff3366 55%,#d91e55);
+  color:#fff; font-size:66px; font-weight:900; line-height:1;
+  box-shadow:0 7px 0 #222;
+  opacity:0; transform:scale(.2) rotate(-180deg);
+}
+#ranzToolsPopup.open .tools-popup-x {
+  animation:ranzToolsXIn .65s .25s cubic-bezier(.18,.89,.32,1.4) forwards;
+}
+#ranzToolsPopup .tools-popup-message {
+  min-height:72px; margin:0;
+  font-size:clamp(17px,4vw,23px);
+  line-height:1.5; font-weight:900;
+  overflow-wrap:anywhere;
+}
+#ranzToolsPopup .tools-popup-cursor {
+  display:inline-block; width:3px; height:20px;
+  margin-left:3px; vertical-align:middle;
+  background:#171717; animation:ranzToolsBlink .7s steps(2) infinite;
+}
+@keyframes ranzToolsBackdrop {
+  from {background:rgba(10,12,25,0);backdrop-filter:blur(0)}
+  to {background:rgba(10,12,25,.68);backdrop-filter:blur(7px)}
+}
+@keyframes ranzToolsCardIn {
+  0% {opacity:0;transform:translateY(65px) scale(.72) rotateX(15deg)}
+  65% {opacity:1;transform:translateY(-9px) scale(1.035) rotateX(0)}
+  82% {transform:translateY(4px) scale(.99)}
+  100% {opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes ranzToolsXIn {
+  to {opacity:1;transform:scale(1) rotate(0)}
+}
+@keyframes ranzToolsBlink { 50% {opacity:0} }
+
+
+</style>
+  <link rel="stylesheet" href="/neo.css">
+
+<style id="ranz-template-integration">
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap');
+body.neo, body.neo * { font-family:'Space Grotesk',sans-serif; }
+body.neo { padding-bottom:150px; }
+/* Navbar bawah: sembunyi saat scroll turun, muncul saat scroll naik. */
+body.neo .bottom-nav {
+  transition: transform .28s ease, opacity .28s ease;
+  will-change: transform, opacity;
+}
+body.neo .bottom-nav.nav-autohide-hidden {
+  transform: translate(-50%, calc(100% + 50px));
+  opacity: 0;
+  pointer-events: none;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.neo .bottom-nav { transition: none; }
+}
+/* Generator lama tetap ditampilkan sesuai navigasi aplikasi. */
+body.neo .neo-page { display:none; }
+body.neo .neo-page.active { display:block; }
+body.neo .bottom-nav {
+  position:fixed; z-index:100; bottom:30px; bottom:calc(30px + env(safe-area-inset-bottom));
+  left:50%; transform:translateX(-50%); width:calc(100% - 30px); max-width:480px;
+  background:#fff; display:flex; justify-content:space-between; align-items:flex-end;
+  padding:12px 10px 15px; border-radius:20px; border:3px solid #000;
+  box-shadow:6px 6px 0 #000; gap:0; margin:0;
+}
+body.neo .bottom-nav .nav-item {
+  appearance:none; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  flex:1; min-width:0; cursor:pointer; color:#000; gap:4px; transition:transform .1s;
+  background:transparent; border:0; box-shadow:none; padding:0; border-radius:0;
+}
+body.neo .bottom-nav .nav-item:active { transform:translateY(2px); }
+body.neo .bottom-nav svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+body.neo .bottom-nav .nav-item span { font-size:11px; font-weight:700; text-align:center; line-height:1.1; }
+body.neo .bottom-nav .nav-item .long-text { font-size:8.5px; letter-spacing:-.2px; max-width:75px; }
+body.neo .bottom-nav .nav-item.active { color:#0051ff; }
+body.neo .bottom-nav .nav-item .icon-bg { width:40px;height:40px;display:flex;justify-content:center;align-items:center;margin-bottom:2px;border:2px solid #000;border-radius:50%; }
+body.neo .bottom-nav .nav-item.active .icon-bg { background:#e5edff; }
+body.neo .bottom-nav .am-icon-container { width:28px;height:28px;border:2.5px solid #000;border-radius:8px;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#0051ff,#8a2be2);margin-bottom:2px;padding:3px; }
+body.neo .bottom-nav .am-icon-container svg { width:100%;height:100%;fill:#fff;stroke:none; }
+body.neo .nav-center-wrapper { position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:48px; }
+body.neo .nav-center-wrapper>span { font-size:12px;font-weight:700;color:#000;margin-top:4px;z-index:2; }
+body.neo .bottom-nav .floating-btn { position:absolute;bottom:35px;width:65px;height:65px;display:flex;justify-content:center;align-items:center;cursor:pointer;z-index:10;background:#0051ff;border-radius:50%;border:3px solid #000;box-shadow:3px 3px 0 #000,0 0 0 6px #fff;padding:0;margin:0; }
+body.neo .bottom-nav .floating-btn svg { width:34px;height:34px;stroke:#fff;fill:none; }
+body.neo .bottom-nav .floating-btn:active { transform:translate(2px,2px);box-shadow:1px 1px 0 #000,0 0 0 6px #fff; }
+body.neo .chat-container { width:100%;max-width:600px;height:calc(100dvh - 190px);min-height:400px;margin:12px auto;background:#fff;border:4px solid #000;border-radius:20px;box-shadow:8px 8px 0 #000;display:flex;flex-direction:column;overflow:hidden;position:relative; }
+body.neo .chat-header { background:#0051ff;color:#fff;padding:15px 20px;display:flex;align-items:center;gap:12px;border-bottom:4px solid #000; }
+body.neo .chat-header .avatar { background:#fff;width:45px;height:45px;border-radius:50%;border:3px solid #000;display:flex;justify-content:center;align-items:center;box-shadow:2px 2px 0 #000;flex-shrink:0; }
+body.neo .chat-header .avatar svg { width:28px;height:28px;stroke:#000;stroke-width:2.5; }
+body.neo .header-info { display:flex;flex-direction:column; }
+body.neo .name-row { display:flex;align-items:center;gap:6px; }
+body.neo .chat-header h2 { font-size:18px;font-weight:700;letter-spacing:.5px;line-height:1;margin:0;color:#fff; }
+body.neo .verified-badge { width:20px;height:20px;display:inline-flex;justify-content:center;align-items:center;flex:0 0 20px;vertical-align:middle;line-height:0; }
+body.neo .verified-badge svg { display:block;width:100%;height:100%;fill:#1da1f2;shape-rendering:geometricPrecision; }
+body.neo .chat-box { flex:1;min-height:0;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:20px;background:#f4f6f9; }
+body.neo .message { display:flex;max-width:80%;animation:ranzPop .2s ease-out forwards; }
+@keyframes ranzPop { from{transform:scale(.9);opacity:0} to{transform:scale(1);opacity:1} }
+body.neo .message .bubble { padding:12px 16px;font-size:14px;font-weight:500;line-height:1.5;border:3px solid #000;box-shadow:4px 4px 0 #000;border-radius:12px;overflow-wrap:anywhere; }
+body.neo .message.ai { align-self:flex-start; }
+body.neo .message.ai .bubble { background:#fff;color:#000;border-bottom-left-radius:0; }
+body.neo .message.user { align-self:flex-end; }
+body.neo .message.user .bubble { background:#0051ff;color:#fff;border-bottom-right-radius:0; }
+body.neo .input-area { padding:15px;background:#fff;border-top:4px solid #000;display:flex;gap:12px;align-items:center; }
+body.neo .input-area input { flex:1;min-width:0;padding:12px 16px;font-size:14px;font-weight:700;border:3px solid #000;border-radius:12px;outline:none;background:#f4f6f9;box-shadow:inset 3px 3px 0 #0001; }
+body.neo .input-area input:focus { background:#fff;box-shadow:3px 3px 0 #000; }
+body.neo .send-btn { background:#ff3366;border:3px solid #000;border-radius:12px;width:50px;height:50px;display:flex;justify-content:center;align-items:center;cursor:pointer;box-shadow:3px 3px 0 #000;flex-shrink:0;padding:0; }
+body.neo .send-btn svg { width:24px;height:24px;stroke:#fff;stroke-width:3;fill:none;transform:rotate(45deg);margin-left:-3px;margin-top:3px; }
+body.neo .ai-status { margin:0;padding:4px 12px 8px;background:#fff;font-size:11px; }
+body.neo #neoQrModal { position:fixed;inset:0;z-index:2000;background:#000b;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px; }
+body.neo #neoQrModal.open { display:flex; }
+body.neo #neoQrModal .dialog { position:relative;width:min(380px,100%);max-height:85dvh;overflow:auto;background:#fff;color:#000;border:4px solid #000;border-radius:16px;box-shadow:8px 8px 0 #000;padding:24px; }
+body.neo #neoQrModal .qris { display:block;max-width:100%;width:260px;height:auto;object-fit:contain;margin:15px auto;background:#fff; }
+body.neo #neoQrModal [hidden] { display:none !important; }
+@media(max-width:420px) {
+ body.neo .bottom-nav { width:calc(100% - 24px);padding:10px 5px 12px; }
+ body.neo .bottom-nav .nav-item span { font-size:10px; }
+ body.neo .bottom-nav .nav-item .long-text { font-size:8px; }
+ body.neo .bottom-nav .floating-btn { width:58px;height:58px;bottom:33px; }
+ body.neo .chat-container { height:calc(100dvh - 180px); }
+ body.neo .chat-box { padding:14px; }
+}
+
+/* RANZ AI MARKDOWN + FULLSCREEN */
+body.neo #neoAI.ai-fullscreen{position:fixed!important;inset:0!important;z-index:1900!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;background:#f4f6f9!important;overflow:hidden!important}
+body.neo #neoAI.ai-fullscreen .chat-container{width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.neo .ai-back{width:42px;height:42px;flex:0 0 42px;border:3px solid #000;border-radius:10px;background:#ffde00;color:#000;font-size:25px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 #000}
+body.neo .ai-rich{white-space:normal}
+body.neo .ai-rich p{margin:0 0 10px}
+body.neo .ai-rich h1,body.neo .ai-rich h2,body.neo .ai-rich h3{margin:14px 0 8px;font-weight:900}
+body.neo .ai-rich ul,body.neo .ai-rich ol{padding-left:24px;margin:8px 0}
+body.neo .ai-rich blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid #0051ff;background:#eef2ff}
+body.neo .ai-rich table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;margin:10px 0}
+body.neo .ai-rich th,body.neo .ai-rich td{border:2px solid #000;padding:7px;text-align:left}
+body.neo .ai-rich th{background:#ffde00}
+body.neo .ai-rich pre{position:relative;margin:12px 0;padding:42px 12px 12px;background:#111;color:#f5f5f5;border:3px solid #000;border-radius:9px;overflow:auto}
+body.neo .ai-rich pre code{font:13px/1.55 monospace;white-space:pre}
+body.neo .ai-code-copy,body.neo .ai-message-copy{padding:5px 9px;border:2px solid #000;border-radius:7px;background:#ffde00;color:#000;font-weight:800;cursor:pointer}
+body.neo .ai-code-copy{position:absolute;top:6px;right:6px}
+body.neo .ai-message-copy{margin:7px 0 0}
+body.neo .ai-rich :not(pre)>code{background:#e8e8e8;padding:2px 5px;border-radius:4px;font-family:monospace}
+
+
+
+/* CSS WORKSPACE CHATGPT DINONAKTIFKAN */
+</style>
+
+<script>
+(function () {
+  try {
+    if (sessionStorage.getItem('ranz_loading_pass') === '1') {
+      sessionStorage.removeItem('ranz_loading_pass');
+      return;
+    }
+    window.location.replace('/loading.html');
+  } catch (e) {
+    // Jika sessionStorage diblokir browser, dashboard tetap dapat dibuka.
+  }
+})();
+</script>
+
+
+<style id="ranzHamburgerStyles">
+#ranzMenuToggle {
+  display:inline-flex; align-items:center; justify-content:center;
+  flex:0 0 46px; width:46px; height:44px; margin-left:0; margin-right:12px;
+  border:2px solid #111; border-radius:12px; background:#ffde00;
+  color:#111; box-shadow:3px 3px 0 #111; cursor:pointer;
+  font-size:25px; font-weight:900; line-height:1; position:relative;
+  z-index:10002;
+}
+#ranzMenuToggle:active { transform:translate(2px,2px); box-shadow:1px 1px 0 #111; }
+#ranzMenuOverlay {
+  position:fixed; inset:0; z-index:10010; background:rgba(0,0,0,.55);
+  opacity:0; visibility:hidden; transition:opacity .2s,visibility .2s;
+}
+#ranzMenuOverlay.open { opacity:1; visibility:visible; }
+#ranzMenuDrawer {
+  position:absolute; top:0; right:0; width:min(330px,86vw); height:100%;
+  overflow-y:auto; box-sizing:border-box; padding:24px 18px;
+  background:#ffde00; color:#111; border-left:3px solid #111;
+  box-shadow:-7px 0 0 rgba(0,0,0,.15);
+  transform:translateX(105%); transition:transform .22s ease;
+}
+#ranzMenuOverlay.open #ranzMenuDrawer { transform:translateX(0); }
+#ranzMenuDrawer h2 { font-size:22px; margin:35px 0 8px; font-weight:900; }
+#ranzMenuDrawer p { font-size:12px; font-weight:700; margin:0 0 22px; }
+#ranzMenuDrawer a, #ranzMenuClose {
+  display:flex; align-items:center; gap:12px; width:100%; box-sizing:border-box;
+  padding:15px 13px; margin:10px 0; border:2px solid #111; border-radius:12px;
+  background:#fff; color:#111; text-decoration:none; font-weight:900;
+  box-shadow:3px 3px 0 #111; cursor:pointer; font-size:14px;
+}
+#ranzMenuDrawer a:active, #ranzMenuClose:active {
+  transform:translate(2px,2px); box-shadow:1px 1px 0 #111;
+}
+#ranzMenuClose { justify-content:center; background:#111; color:#ffde00; }
+@media(max-width:480px) {
+  #ranzMenuToggle { width:42px; height:42px; flex-basis:42px; margin-right:10px; }
+}
+</style>
+
+
+<style id="ranzHeaderAlignment">
+#ranzMainHeader {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+}
+#ranzMainHeader #ranzMenuToggle {
+  order:0;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  margin:0;
+}
+#ranzMainHeader .brand {
+  order:1;
+  margin-right:auto;
+  min-width:0;
+  text-align:left;
+}
+#ranzMainHeader #systemStatus {
+  order:2;
+  flex:0 0 auto;
+  margin-left:auto;
+}
+#ranzMainHeader .brand small {
+  display:block;
+  text-align:left;
+}
+@media(max-width:480px) {
+  #ranzMainHeader { gap:8px; }
+  #ranzMainHeader #systemStatus { max-width:42%; }
+}
+</style>
+
+
+<style>
+#vipModal .dialog{animation:qrisEnter .38s cubic-bezier(.2,.9,.2,1);box-shadow:0 0 0 2px #111,0 0 28px #ffe60066,10px 10px 0 #111}
+#vipModal #qrisImage{animation:qrisFloat 3s ease-in-out infinite;border:3px solid #ffe600;border-radius:14px;background:#fff;padding:7px;object-fit:contain}
+#vipModal .qris-invoice-status{margin:12px 0;padding:12px;border:2px solid #111;border-radius:12px;background:#fff4a3;font-weight:800;overflow-wrap:anywhere}
+#vipModal .qris-invoice-status[data-kind="paid"]{background:#baffc9}
+#vipModal .qris-invoice-status[data-kind="error"]{background:#ffd1d1}
+#vipModal .qris-invoice-status[data-kind="loading"]{background:#bff3ff}
+#vipModal #checkPaymentButton,#vipModal #cancelVipButton{width:100%}
+@keyframes qrisEnter{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes qrisFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){#vipModal .dialog,#vipModal #qrisImage{animation:none}}
+</style>
+
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/pwa-install.css">
+<link rel="icon" type="image/png" href="/icons/favicon-64.png">
+<link rel="apple-touch-icon" href="/icons/ranz-app-192.png">
+<style id="ranzStockStyles">
+#ranzStockCard .rs-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+#ranzStockCard .rs-time{font-size:11px;opacity:.65}
+.rs-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-top:8px;border:3px solid #000;border-radius:14px;background:#fff;box-shadow:3px 3px 0 #000;color:#111}
+.rs-row b{display:block;word-break:break-word}.rs-row small{display:block;opacity:.7;word-break:break-word}
+.rs-qty{min-width:44px;text-align:center;padding:4px 10px;border:3px solid #000;border-radius:999px;font-weight:900;background:#2fd36b;color:#000}
+.rs-qty.zero{background:#ff5a5a}
+.rs-empty{opacity:.7;padding:6px 0}
+#ranzSetModal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.6)}
+#ranzSetModal.open{display:flex}
+#ranzSetModal .rs-box{width:100%;max-width:460px;max-height:90vh;overflow:auto;background:#ffde00;color:#111;border:4px solid #000;border-radius:20px;box-shadow:6px 6px 0 #000;padding:16px}
+#ranzSetModal h2{margin:0 0 10px;font-size:20px}
+#ranzSetModal input,#ranzSetModal textarea{width:100%;box-sizing:border-box;margin:5px 0;padding:11px 12px;border:3px solid #000;border-radius:12px;font:inherit;background:#fff;color:#111}
+#ranzSetModal button{padding:10px 14px;border:3px solid #000;border-radius:12px;font-weight:900;background:#fff;color:#111;box-shadow:3px 3px 0 #000;cursor:pointer}
+#ranzSetModal button.pri{background:#0051ff;color:#fff}#ranzSetModal button.del{background:#ff5a5a}
+#ranzSetModal .rs-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#ranzSetModal .rs-msg{min-height:18px;margin-top:6px;font-weight:700;font-size:13px}
+#ranzSetModal .rs-item{background:#fff;border:3px solid #000;border-radius:14px;padding:8px 10px;margin-top:8px}
+#ranzSetModal .rs-item .rs-actions button{padding:6px 10px;box-shadow:2px 2px 0 #000}
+</style>
+</head>
+<body class="neo">
+
+<div class="ranz-dynamic-island" id="ranzDynamicIsland" aria-label="RANZ Dynamic Island">
+  <div class="ranz-island-pill"><span class="ranz-island-dot"></span>RANZ <span style="opacity:.65">•</span> AM PREMIUM</div>
+  <div class="ranz-gesture-line"></div>
+</div>
+
+
+<header class="wrap" id="ranzMainHeader">
+  <button id="ranzMenuToggle" type="button"
+    aria-label="Buka menu" aria-expanded="false" aria-controls="ranzMenuOverlay">☰</button>
+
+  <a class="brand" href="/">RANZ <small>AM PREMIUM SERVICE</small></a>
+  <span class="pill" id="systemStatus" data-status="checking"><span class="status-dot"></span><span class="status-label">MEMERIKSA SERVER...</span></span>
+
+</header>
+<section class="wrap neo-page active" id="neoDashboard">
+ <h1>Dashboard <span class="grad">RANZ</span></h1>
+ <div class="neo-card"><div class="neo-label">WAKTU ASIA/JAKARTA</div>
+ <div class="neo-clock" id="neoClock">--:--:--</div><div id="neoDate"></div></div>
+
+
+ <div class="neo-card" id="ranzStockCard"><div class="rs-head"><div class="neo-label">STOK ID</div><span class="rs-time" id="ranzStockTime"></span></div><div id="ranzStockList"><div class="rs-empty">Memuat stok…</div></div></div>
+ <div class="neo-grid" id="neoAccountStats">
+  <div class="neo-stat"><span class="neo-label">TOTAL USER</span><strong id="neoTotalUsers">Memuat...</strong></div>
+  <div class="neo-stat"><span class="neo-label">TOTAL USER VIP</span><strong id="neoTotalVip">Memuat...</strong></div>
+  <div class="neo-stat"><span class="neo-label">TOTAL USER BIASA</span><strong id="neoTotalRegular">Memuat...</strong></div>
+  <div class="neo-stat"><span class="neo-label">TOTAL REQUEST</span><strong id="neoTotalRequests">Memuat...</strong></div>
+ </div>
+ <div class="neo-grid">
+  <div class="neo-stat"><span class="neo-label">CPU</span><strong id="neoCpu">Memuat...</strong><small id="neoCpuSub">VPS</small></div>
+  <div class="neo-stat"><span class="neo-label">RAM TERPAKAI</span><strong id="neoRam">Memuat...</strong><small id="neoRamSub">VPS</small></div>
+  <div class="neo-stat"><span class="neo-label">DISK</span><strong id="neoDisk">Memuat...</strong><small id="neoDiskSub">VPS</small></div>
+  <div class="neo-stat"><span class="neo-label">CUACA CIREBON</span><strong id="neoWeather">Memuat...</strong><small id="neoWeatherSub">Cuaca terkini</small></div>
+ </div>
+ <div class="neo-card"><b>RANZ CONTROL</b><p>Status resource VPS diperbarui berkala.</p><button class="btn secondary" id="neoRefresh" type="button">REFRESH ↻</button></div>
+
+ <style id="ranzEarthquakeStyles">
+ #ranzQuakeWidget{position:relative;isolation:isolate;overflow:hidden;margin:20px 0 28px;padding:22px;border:1px solid #75d9ff35;border-radius:25px;background:linear-gradient(135deg,#0c1728ed,#101d32e8 55%,#102c3aeb);color:#edf8ff;box-shadow:0 18px 55px #0007,inset 0 1px #ffffff19;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+ #ranzQuakeWidget:before{content:"";position:absolute;z-index:-1;inset:-60%;background:conic-gradient(from 0deg,transparent,#39c9ff18,transparent,#9b7bff20,transparent);animation:ranzQuakeSpin 18s linear infinite}
+ #ranzQuakeWidget:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 5% 0%,#36bfff20,transparent 42%),radial-gradient(ellipse at 100% 100%,#9275ff18,transparent 40%)}
+ #ranzQuakeWidget .fq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+ #ranzQuakeWidget .fq-kicker{font-size:10px;font-weight:900;letter-spacing:2.5px;color:#82dfff}
+ #ranzQuakeWidget .fq-title{font-size:clamp(20px,4vw,27px);font-weight:950;letter-spacing:-.8px;margin:7px 0}
+ #ranzQuakeWidget .fq-status{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #65e6b44a;border-radius:99px;background:#32d99b12;color:#8fffd0;font-size:10px;font-weight:900}
+ #ranzQuakeWidget .fq-dot{width:7px;height:7px;border-radius:50%;background:#55f0b0;box-shadow:0 0 13px #55f0b0;animation:ranzQuakePulse 1.8s ease-in-out infinite}
+ #ranzQuakeWidget .fq-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:13px;margin-top:20px}
+ #ranzQuakeWidget .fq-mag,#ranzQuakeWidget .fq-location{padding:18px;border:1px solid #ffffff13;border-radius:19px;background:#ffffff08}
+ #ranzQuakeWidget .fq-mag small,#ranzQuakeWidget .fq-location small{display:block;color:#9bb4cc;font-size:10px;font-weight:800;letter-spacing:1.5px}
+ #ranzQuakeWidget .fq-number{font-size:clamp(43px,9vw,65px);font-weight:950;letter-spacing:-3px;line-height:1.1;margin-top:8px;background:linear-gradient(110deg,#fff,#7edbff 65%,#b9a2ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+ #ranzQuakeWidget .fq-location strong{display:block;font-size:14px;line-height:1.7;margin-top:9px}
+ #ranzQuakeWidget .fq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+ #ranzQuakeWidget .fq-item{padding:13px;border:1px solid #ffffff12;border-radius:15px;background:#ffffff07;min-width:0}
+ #ranzQuakeWidget .fq-item small{display:block;color:#91a9c2;font-size:9px;font-weight:850;letter-spacing:1.1px;margin-bottom:7px}
+ #ranzQuakeWidget .fq-item b{font-size:13px;overflow-wrap:anywhere}
+ #ranzQuakeWidget .fq-potential{margin-top:12px;padding:14px;border-left:3px solid #6bcfff;border-radius:10px;background:#53bfff0d;font-size:12px;line-height:1.7;color:#d4eaff}
+ #ranzQuakeWidget .fq-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+ #ranzQuakeWidget .fq-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 14px;border:1px solid #76d8ff45;border-radius:12px;background:#50bfff14;color:#c8f0ff;text-decoration:none;font-size:11px;font-weight:900;transition:transform .2s,background .2s}
+ #ranzQuakeWidget .fq-link:hover{transform:translateY(-2px);background:#50bfff27}
+ #ranzQuakeWidget .fq-foot{margin-top:16px;padding-top:12px;border-top:1px solid #ffffff13;color:#829bb5;font-size:10px;line-height:1.7}
+ #ranzQuakeWidget .fq-error{padding:22px 8px;text-align:center;color:#b8cce0;font-size:12px;line-height:1.8}
+ #ranzQuakeWidget .fq-loading{height:5px;overflow:hidden;border-radius:9px;background:#ffffff12;margin-top:17px}
+ #ranzQuakeWidget .fq-loading:after{content:"";display:block;width:38%;height:100%;border-radius:9px;background:linear-gradient(90deg,#52cfff,#a68aff);animation:ranzQuakeLoad 1.3s ease-in-out infinite}
+ @keyframes ranzQuakeSpin{to{transform:rotate(360deg)}}
+ @keyframes ranzQuakePulse{50%{opacity:.45;transform:scale(.8)}}
+ @keyframes ranzQuakeLoad{from{transform:translateX(-110%)}to{transform:translateX(290%)}}
+ @media(max-width:560px){#ranzQuakeWidget{padding:16px;border-radius:20px}#ranzQuakeWidget .fq-main{grid-template-columns:1fr}#ranzQuakeWidget .fq-number{font-size:53px}}
+ @media(prefers-reduced-motion:reduce){#ranzQuakeWidget:before,#ranzQuakeWidget .fq-dot,#ranzQuakeWidget .fq-loading:after{animation:none}#ranzQuakeWidget .fq-link{transition:none}}
+ 
+
+
+/* RANZ QUAKE — NEO BRUTALISM MOTION */
+#ranzQuakeWidget{
+  --ink:#101010;
+  --yellow:#ffe600;
+  --pink:#ff4fa3;
+  --cyan:#43eaff;
+  --lime:#baff45;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin:15px 0 22px;
+  padding:14px;
+  color:var(--ink);
+  background:var(--yellow);
+  border:3px solid var(--ink);
+  border-radius:5px;
+  box-shadow:7px 7px 0 var(--ink);
+  animation:neoCardIn .65s cubic-bezier(.2,.9,.3,1.2) both,
+            neoCardFloat 5s ease-in-out 1s infinite;
+}
+#ranzQuakeWidget:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:125px;height:125px;
+  right:-45px;top:-55px;
+  background:var(--pink);
+  border:3px solid var(--ink);
+  border-radius:50%;
+  animation:neoOrbit 9s linear infinite;
+}
+#ranzQuakeWidget:after{
+  content:"✳";
+  position:absolute;
+  z-index:-1;
+  right:15px;bottom:4px;
+  color:var(--ink);
+  font-size:52px;
+  line-height:1;
+  animation:neoStar 7s ease-in-out infinite;
+  pointer-events:none;
+}
+#ranzQuakeWidget .fq-head{
+  align-items:center;
+  gap:8px;
+}
+#ranzQuakeWidget .fq-kicker{
+  display:inline-block;
+  padding:5px 8px;
+  color:#fff;
+  background:var(--ink);
+  font-size:8px;
+  font-weight:1000;
+  letter-spacing:1.6px;
+  transform:rotate(-1.5deg);
+}
+#ranzQuakeWidget .fq-title{
+  margin:9px 0 3px;
+  color:var(--ink);
+  font-size:20px;
+  font-weight:1000;
+  letter-spacing:-.8px;
+  text-transform:uppercase;
+  text-shadow:2px 2px 0 #fff;
+}
+#ranzQuakeWidget .fq-status{
+  padding:6px 8px;
+  color:var(--ink);
+  background:var(--lime);
+  border:2px solid var(--ink);
+  border-radius:3px;
+  box-shadow:3px 3px 0 var(--ink);
+  font-size:8px;
+  font-weight:1000;
+  transform:rotate(2deg);
+  animation:neoBadge 2.4s ease-in-out infinite;
+}
+#ranzQuakeWidget .fq-dot{
+  background:#00a84f;
+  box-shadow:0 0 0 2px var(--ink);
+  animation:neoDot .8s steps(2,end) infinite;
+}
+#ranzQuakeWidget .fq-main{
+  grid-template-columns:minmax(100px,.72fr) minmax(0,1.8fr);
+  gap:10px;
+  margin-top:14px;
+}
+#ranzQuakeWidget .fq-mag,
+#ranzQuakeWidget .fq-location{
+  padding:11px;
+  color:var(--ink);
+  background:var(--cyan);
+  border:3px solid var(--ink);
+  border-radius:3px;
+  box-shadow:4px 4px 0 var(--ink);
+  transition:transform .2s cubic-bezier(.2,1.5,.4,1),
+             box-shadow .2s;
+  animation:neoBoxA 4.2s ease-in-out infinite;
+}
+#ranzQuakeWidget .fq-location{
+  background:var(--pink);
+  animation:neoBoxB 5s ease-in-out infinite;
+}
+#ranzQuakeWidget .fq-mag:hover,
+#ranzQuakeWidget .fq-location:hover,
+#ranzQuakeWidget .fq-item:hover{
+  transform:translate(-3px,-4px) rotate(-1deg);
+  box-shadow:8px 8px 0 var(--ink);
+}
+#ranzQuakeWidget .fq-mag small,
+#ranzQuakeWidget .fq-location small{
+  color:var(--ink);
+  font-size:8px;
+  font-weight:1000;
+  letter-spacing:1px;
+}
+#ranzQuakeWidget .fq-number{
+  margin-top:6px;
+  color:var(--ink);
+  background:none;
+  -webkit-text-fill-color:var(--ink);
+  font-size:clamp(35px,6vw,45px);
+  font-weight:1000;
+  letter-spacing:-2px;
+  line-height:1;
+  text-shadow:2px 2px 0 #fff;
+  animation:neoNumber 2.8s ease-in-out infinite;
+}
+#ranzQuakeWidget .fq-location strong{
+  display:block;
+  margin-top:7px;
+  color:var(--ink);
+  font-size:12px;
+  font-weight:900;
+  line-height:1.5;
+}
+#ranzQuakeWidget .fq-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:11px;
+}
+#ranzQuakeWidget .fq-item{
+  min-width:0;
+  padding:9px;
+  color:var(--ink);
+  background:#fff;
+  border:2.5px solid var(--ink);
+  border-radius:3px;
+  box-shadow:3px 3px 0 var(--ink);
+  transition:transform .2s,box-shadow .2s;
+  animation:neoTile 3.8s ease-in-out infinite;
+}
+#ranzQuakeWidget .fq-item:nth-child(2){background:var(--pink);animation-delay:-.7s}
+#ranzQuakeWidget .fq-item:nth-child(3){background:var(--cyan);animation-delay:-1.4s}
+#ranzQuakeWidget .fq-item:nth-child(4){background:var(--lime);animation-delay:-2.1s}
+#ranzQuakeWidget .fq-item:nth-child(5){animation-delay:-.4s}
+#ranzQuakeWidget .fq-item:nth-child(6){animation-delay:-1.8s}
+#ranzQuakeWidget .fq-item small{
+  display:block;
+  margin-bottom:5px;
+  color:var(--ink);
+  font-size:8px;
+  font-weight:1000;
+  letter-spacing:.7px;
+}
+#ranzQuakeWidget .fq-item b{
+  color:var(--ink);
+  font-size:11px;
+  font-weight:950;
+}
+#ranzQuakeWidget .fq-potential{
+  margin-top:11px;
+  padding:10px 12px;
+  color:#fff;
+  background:var(--ink);
+  border:2px solid var(--ink);
+  border-left:7px solid var(--pink);
+  border-radius:2px;
+  box-shadow:4px 4px 0 var(--pink);
+  font-size:11px;
+  font-weight:750;
+  line-height:1.55;
+  animation:neoNotice 3s ease-in-out infinite;
+}
+#ranzQuakeWidget .fq-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:13px;
+}
+#ranzQuakeWidget .fq-link{
+  padding:9px 12px;
+  color:var(--ink);
+  background:var(--pink);
+  border:2px solid var(--ink);
+  border-radius:3px;
+  box-shadow:3px 3px 0 var(--ink);
+  font-size:10px;
+  font-weight:1000;
+  transition:transform .15s,box-shadow .15s;
+}
+#ranzQuakeWidget .fq-link:nth-child(even){background:var(--cyan)}
+#ranzQuakeWidget .fq-link:hover{
+  transform:translate(3px,3px);
+  box-shadow:0 0 0 var(--ink);
+}
+#ranzQuakeWidget .fq-foot{
+  margin-top:12px;
+  padding-top:9px;
+  border-top:2px dashed var(--ink);
+  color:var(--ink);
+  font-size:9px;
+  font-weight:750;
+  line-height:1.5;
+}
+#ranzQuakeWidget .fq-loading{
+  height:7px;
+  margin-top:13px;
+  background:#fff;
+  border:2px solid var(--ink);
+  border-radius:0;
+}
+#ranzQuakeWidget .fq-loading:after{
+  width:35%;
+  background:var(--pink);
+  border-right:3px solid var(--ink);
+  animation:neoLoading .9s steps(5,end) infinite;
+}
+#ranzQuakeWidget .fq-error{
+  padding:14px 6px;
+  color:var(--ink);
+  font-size:11px;
+  font-weight:850;
+}
+@keyframes neoCardIn{
+  from{opacity:0;transform:translateY(24px) rotate(2deg) scale(.96)}
+  to{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+}
+@keyframes neoCardFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -3px}
+}
+@keyframes neoOrbit{
+  to{transform:rotate(360deg)}
+}
+@keyframes neoStar{
+  0%,100%{transform:rotate(0) scale(1)}
+  50%{transform:rotate(25deg) scale(1.2)}
+}
+@keyframes neoBadge{
+  0%,100%{transform:rotate(2deg) translateY(0)}
+  50%{transform:rotate(-2deg) translateY(-3px)}
+}
+@keyframes neoDot{
+  50%{opacity:.35;transform:scale(.7)}
+}
+@keyframes neoBoxA{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-4px) rotate(-1deg)}
+}
+@keyframes neoBoxB{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(4px) rotate(1deg)}
+}
+@keyframes neoNumber{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.06) rotate(-1deg)}
+}
+@keyframes neoTile{
+  0%,100%{translate:0 0;rotate:0deg}
+  50%{translate:0 -3px;rotate:.5deg}
+}
+@keyframes neoNotice{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(2px)}
+}
+@keyframes neoLoading{
+  from{transform:translateX(-110%)}
+  to{transform:translateX(320%)}
+}
+@media(max-width:560px){
+  #ranzQuakeWidget{padding:12px;box-shadow:5px 5px 0 var(--ink)}
+  #ranzQuakeWidget .fq-main{grid-template-columns:100px minmax(0,1fr);gap:8px}
+  #ranzQuakeWidget .fq-mag,#ranzQuakeWidget .fq-location{padding:9px}
+  #ranzQuakeWidget .fq-number{font-size:35px}
+  #ranzQuakeWidget .fq-location strong{font-size:11px}
+}
+@media(max-width:350px){
+  #ranzQuakeWidget .fq-main{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  #ranzQuakeWidget,#ranzQuakeWidget *,
+  #ranzQuakeWidget:before,#ranzQuakeWidget:after{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+
+</style>
+ 
+<style id="ranzSocialSliderStyles">
+#ranzSocialSlider{
+ --ss-ink:#151515;position:relative;isolation:isolate;
+ margin:16px 0 22px;overflow:hidden;
+ color:var(--ss-ink);font-family:inherit;
+}
+#ranzSocialSlider .ss-heading{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin-bottom:11px;
+}
+#ranzSocialSlider .ss-heading b{
+ font-size:12px;font-weight:1000;letter-spacing:1.5px;
+}
+#ranzSocialSlider .ss-count{
+ font-size:10px;font-weight:900;padding:5px 9px;
+ border:2px solid var(--ss-ink);background:#fff36b;
+ box-shadow:2px 2px 0 var(--ss-ink);
+}
+#ranzSocialSlider .ss-window{
+ overflow:hidden;border-radius:5px;touch-action:pan-y;
+}
+#ranzSocialSlider .ss-track{
+ display:flex;transition:transform .58s cubic-bezier(.22,.8,.25,1);
+ will-change:transform;
+}
+#ranzSocialSlider .ss-card{
+ position:relative;flex:0 0 100%;min-width:0;
+ min-height:116px;padding:17px 18px;
+ display:flex;flex-direction:column;justify-content:space-between;
+ border:2px solid var(--ss-ink);border-radius:5px;
+ background:var(--ss-bg);color:var(--ss-ink);
+ box-shadow:6px 6px 0 var(--ss-ink);
+ text-decoration:none;overflow:hidden;
+ transition:transform .2s,box-shadow .2s;
+ animation:ssFloat 4s ease-in-out infinite;
+}
+#ranzSocialSlider .ss-card:active{
+ transform:translate(3px,3px);
+ box-shadow:3px 3px 0 var(--ss-ink);
+}
+#ranzSocialSlider .ss-card:before{
+ content:"";position:absolute;width:130px;height:130px;
+ border:2px solid #15151520;border-radius:50%;
+ right:-34px;bottom:-76px;pointer-events:none;
+}
+#ranzSocialSlider .ss-platform{
+ font-size:9px;font-weight:1000;letter-spacing:2px;
+ text-transform:uppercase;
+}
+#ranzSocialSlider .ss-name{
+ position:relative;z-index:1;max-width:82%;
+ font-size:clamp(19px,4.8vw,25px);font-weight:1000;
+ line-height:1.12;overflow-wrap:anywhere;
+ text-shadow:2px 2px 0 #ffffff75;
+}
+#ranzSocialSlider .ss-icon{
+ position:absolute;right:15px;top:13px;
+ width:36px;height:36px;display:grid;place-items:center;
+ border:2px solid var(--ss-ink);background:#fff;
+ box-shadow:3px 3px 0 var(--ss-ink);
+ font-size:21px;font-weight:1000;
+}
+#ranzSocialSlider .ss-open{
+ font-size:9px;font-weight:1000;letter-spacing:1.3px;
+}
+#ranzSocialSlider .ss-controls{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin-top:12px;
+}
+#ranzSocialSlider .ss-arrows{display:flex;gap:8px}
+#ranzSocialSlider button{
+ width:34px;height:31px;border:2px solid var(--ss-ink);
+ border-radius:3px;background:#fff;color:var(--ss-ink);
+ box-shadow:3px 3px 0 var(--ss-ink);
+ font-size:16px;font-weight:1000;cursor:pointer;
+}
+#ranzSocialSlider button:active{
+ transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ss-ink);
+}
+#ranzSocialSlider .ss-dots{display:flex;gap:6px;align-items:center}
+#ranzSocialSlider .ss-dot{
+ width:7px;height:7px;border:1.5px solid var(--ss-ink);
+ border-radius:50%;background:transparent;
+}
+#ranzSocialSlider .ss-dot.active{
+ width:20px;border-radius:5px;background:#ffe45c;
+}
+@keyframes ssFloat{
+ 0%,100%{translate:0 0}
+ 50%{translate:0 -2px}
+}
+@media(prefers-reduced-motion:reduce){
+ #ranzSocialSlider *,#ranzSocialSlider .ss-card{
+  animation:none!important;transition:none!important
+ }
+}
+
+/* RANZ SOCIAL - NEO BRUTALISM PREMIUM */
+#ranzSocialSlider{
+  padding:3px 3px 9px;
+}
+#ranzSocialSlider .ss-heading b{
+  font-size:13px;
+  letter-spacing:2px;
+  text-shadow:1px 1px 0 #ffe45c;
+}
+#ranzSocialSlider .ss-count{
+  border:2px solid #151515;
+  background:#fff36b;
+  box-shadow:3px 3px 0 #151515;
+  transition:transform .2s,box-shadow .2s;
+}
+#ranzSocialSlider .ss-window{
+  overflow:visible;
+  padding:5px 5px 11px;
+}
+#ranzSocialSlider .ss-card{
+  min-height:138px;
+  padding:20px;
+  border:2.5px solid #151515;
+  border-radius:7px;
+  background:var(--ss-bg,#fff)!important;
+  color:#151515!important;
+  box-shadow:
+    7px 7px 0 #151515,
+    10px 10px 0 #15151522,
+    0 0 0 1px #151515;
+  transform:translateY(0);
+  transition:
+    transform .28s cubic-bezier(.2,.8,.2,1),
+    box-shadow .28s ease,
+    filter .28s ease;
+  animation:ssPremiumFloat 3.8s ease-in-out infinite;
+}
+#ranzSocialSlider .ss-card:hover{
+  transform:translate(-2px,-5px) rotate(-.35deg);
+  box-shadow:
+    11px 12px 0 #151515,
+    15px 16px 0 #15151520;
+  filter:saturate(1.08);
+}
+#ranzSocialSlider .ss-card:active{
+  transform:translate(4px,4px) scale(.99);
+  box-shadow:2px 2px 0 #151515;
+}
+#ranzSocialSlider .ss-card:before{
+  width:145px;
+  height:145px;
+  right:-38px;
+  bottom:-91px;
+  border:3px solid #15151525;
+  box-shadow:
+    0 0 0 10px #ffffff30,
+    0 0 0 21px #1515150c;
+  animation:ssPremiumOrb 7s ease-in-out infinite;
+}
+#ranzSocialSlider .ss-card:after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:-90%;
+  left:-45%;
+  width:27%;
+  height:280%;
+  pointer-events:none;
+  background:linear-gradient(
+    90deg,transparent,#ffffff85,transparent
+  );
+  transform:rotate(27deg) translateX(-250%);
+  animation:ssPremiumShine 6s ease-in-out infinite;
+}
+#ranzSocialSlider .ss-platform{
+  position:relative;
+  z-index:3;
+  font-size:10px;
+  letter-spacing:2.2px;
+}
+#ranzSocialSlider .ss-name{
+  z-index:3;
+  font-size:clamp(21px,5vw,28px);
+  text-shadow:2px 2px 0 #ffffffa0;
+  transition:transform .25s ease;
+}
+#ranzSocialSlider .ss-card:hover .ss-name{
+  transform:translateX(3px);
+}
+#ranzSocialSlider .ss-icon{
+  z-index:4;
+  width:43px;
+  height:43px;
+  border:2.5px solid #151515;
+  border-radius:5px;
+  box-shadow:4px 4px 0 #151515;
+  transition:transform .3s,box-shadow .3s;
+  animation:ssIconFloat 3s ease-in-out infinite;
+}
+#ranzSocialSlider .ss-card:hover .ss-icon{
+  transform:rotate(9deg) scale(1.08);
+  box-shadow:6px 6px 0 #151515;
+}
+#ranzSocialSlider .ss-open{
+  position:relative;
+  z-index:3;
+  letter-spacing:1.7px;
+}
+#ranzSocialSlider .ss-controls{
+  margin-top:7px;
+}
+#ranzSocialSlider button{
+  width:39px;
+  height:35px;
+  border:2.5px solid #151515;
+  border-radius:4px;
+  box-shadow:4px 4px 0 #151515;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+#ranzSocialSlider button:hover{
+  transform:translate(-2px,-2px);
+  box-shadow:6px 6px 0 #151515;
+  background:#fff36b;
+}
+#ranzSocialSlider button:active{
+  transform:translate(3px,3px);
+  box-shadow:1px 1px 0 #151515;
+}
+#ranzSocialSlider .ss-dot{
+  transition:width .25s,background .25s,transform .25s;
+}
+#ranzSocialSlider .ss-dot.active{
+  width:23px;
+  background:#ffe45c;
+  box-shadow:2px 2px 0 #151515;
+}
+@keyframes ssPremiumFloat{
+  0%,100%{translate:0 0;rotate:0deg}
+  50%{translate:0 -4px;rotate:.25deg}
+}
+@keyframes ssPremiumOrb{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(-9px,-7px) scale(1.06)}
+}
+@keyframes ssPremiumShine{
+  0%,65%,100%{transform:rotate(27deg) translateX(-250%)}
+  82%{transform:rotate(27deg) translateX(650%)}
+}
+@keyframes ssIconFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -3px}
+}
+@media(hover:none){
+  #ranzSocialSlider .ss-card:hover{
+    transform:none;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #ranzSocialSlider .ss-card,
+  #ranzSocialSlider .ss-card:before,
+  #ranzSocialSlider .ss-card:after,
+  #ranzSocialSlider .ss-icon{
+    animation:none!important;
+  }
+}
+
+
+/* BRAND SVG ICONS */
+#ranzSocialSlider .ss-icon-svg{
+  display:grid;
+  place-items:center;
+  padding:5px;
+  background:#fff!important;
+}
+#ranzSocialSlider .ss-icon-svg svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+
+</style>
+
+<section id="ranzSocialSlider" aria-label="Akun media sosial">
+ <div class="ss-heading">
+  <b>CONNECT WITH US</b>
+  <span class="ss-count">SOCIAL 01 / 04</span>
+ </div>
+ <div class="ss-window">
+  <div class="ss-track"></div>
+ </div>
+ <div class="ss-controls">
+  <div class="ss-dots" aria-label="Pilih slide"></div>
+  <div class="ss-arrows">
+   <button type="button" class="ss-prev" aria-label="Slide sebelumnya">‹</button>
+   <button type="button" class="ss-next" aria-label="Slide berikutnya">›</button>
+  </div>
+ </div>
+</section>
+
+<section id="ranzQuakeWidget" aria-live="polite" aria-label="Informasi gempa bumi terkini">
+  <div class="fq-head">
+   <div><div class="fq-kicker">RANZ • LIVE EARTHQUAKE DATA</div><div class="fq-title">Informasi Gempa Terkini</div></div>
+   <span class="fq-status"><i class="fq-dot"></i><span id="fqStatus">MENGHUBUNGKAN</span></span>
+  </div>
+  <div id="fqContent"><div class="fq-loading"></div><div class="fq-error">Mengambil informasi gempa terbaru…</div></div>
+  <div class="fq-foot">Sumber data: IkyyOfficial · Informasi gempa terkini, bukan sistem peringatan dini. Ikuti informasi dan arahan resmi BMKG atau pihak berwenang.</div>
+ </section>
+<section id="ranzNewsWidget" aria-label="Berita terbaru">
+ <div class="fn-head">
+  <div><div class="fn-kicker">RANZ • DAILY NEWS</div><h2>Berita <span>Terbaru</span></h2><p>Informasi terkini dari berbagai sumber.</p></div>
+  
+ </div>
+ <div class="fn-filters">
+  <button class="active" data-source="all">SEMUA</button>
+  <button data-source="antara">ANTARA</button>
+  <button data-source="cnbc">CNBC</button>
+  <button data-source="tribun">TRIBUN</button>
+  <button data-source="kompas">KOMPAS</button>
+ </div>
+ <div class="fn-carousel"><div class="fn-track" id="fnTrack"></div></div>
+ <div class="fn-controls"><span id="fnCount" hidden></span><div><button id="fnPrev" type="button">‹</button><button id="fnNext" type="button">›</button></div></div>
+ <div class="fn-status" id="fnStatus">Mengambil berita terbaru…</div>
+</section>
+</section>
+<section class="wrap neo-page" id="neoHistory">
+ <h1>Riwayat <span class="grad">AI</span></h1><div class="neo-card" id="neoHistoryList">Belum ada percakapan.</div>
+ <button class="btn secondary" id="neoClearHistory" type="button">HAPUS RIWAYAT AI</button>
+</section>
+<section class="wrap neo-page" id="neoProfile">
+ <h1>Profil <span class="grad">Pengguna</span></h1>
+ <div class="neo-card"><div class="profile-top"><div class="avatar"><img src="/icons/ranz-logo.png" alt="RANZ" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></div><div>
+ <div class="profile-title">RANZ</div><span class="role" id="neoRole">USER</span></div></div>
+ <div class="rule"></div><div class="neo-label">ID PROFIL</div><p id="neoProfileId">Memuat profil...</p>
+ <button class="btn secondary" type="button" data-copy-profile-id>SALIN ID</button>
+ <button class="btn secondary" id="neoToGenerator" type="button">BUKA GENERATOR</button>
+</div>
+</section>
+
+
+<section class="neo-page" id="generator">
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">✦ PREMIUM ACTIVATION CENTER</span>
+    <h1>Upgrade akun dengan<br><span class="grad">lebih praktis.</span></h1>
+    <p class="sub">Kirim Magic Link, lalu verifikasi untuk memproses aktivasi Premium melalui layanan API.</p>
+  </section>
+  <section class="layout">
+    <div class="panel">
+      <h2 id="formTitle">Aktivasi akun</h2>
+      <p class="muted" id="formDesc">Masukkan email akun yang ingin diproses.</p>
+      <label class="label" for="email">EMAIL AKUN</label>
+      <input id="email" type="email" maxlength="254" autocomplete="email" placeholder="nama@email.com">
+      <div id="linkArea" hidden>
+        <label class="label" for="magicLink">MAGIC LINK</label>
+        <textarea id="magicLink" maxlength="10000" autocomplete="off" placeholder="Tempel Magic Link di sini..."></textarea>
+      </div>
+      <button class="btn primary" id="mainButton" style="margin-top:18px">SEND MAGIC LINK ↗</button>
+      <button class="btn secondary" id="backButton" style="width:100%;margin-top:10px" hidden>GANTI EMAIL</button>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div class="steps">
+        <div class="step active" id="step1">01 · SEND LINK</div>
+        <div class="step" id="step2">02 · VERIFIKASI</div>
+        <div class="step" id="step3">03 · SELESAI</div>
+      </div>
+    </div>
+    <aside>
+      <div class="panel">
+        <div class="profile-top">
+          <div class="avatar"><img src="/icons/ranz-logo.png" alt="RANZ" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></div>
+          <div><div class="profile-title">Profil pengguna</div><span class="role" id="role">USER</span></div>
+        </div>
+        <div class="rule"></div>
+        <div class="muted">ID PROFIL ANONIM</div>
+        <div style="font-size:13px;font-weight:800;margin-top:6px;overflow-wrap:anywhere" id="profileId">Memuat profil…</div>
+        <button class="btn secondary" type="button" data-copy-profile-id>SALIN ID</button>
+        <div class="quota"><span id="remaining">—</span><span> / <span id="limit">—</span> request tersisa</span></div>
+        <div class="meter"><div id="meterFill"></div></div>
+        <div class="info"><span>Sudah digunakan</span><b id="used">—</b></div>
+        <div class="info"><span>Reset kuota</span><b>00.00 WIB</b></div>
+        <div class="info"><span>Zona waktu</span><b>Asia/Jakarta</b></div>
+        <div class="vip">
+          <strong>✦ QRIS</strong>
+          <p>Tampilkan kode QRIS.</p>
+          <button class="btn secondary" id="vipButton">BUKA QRIS ↗</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+</main>
+<footer class="wrap">RANZ AM PREMIUM · Zona waktu Asia/Jakarta · Gunakan layanan secara bertanggung jawab.</footer>
+</section>
+
+<div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+  <div class="dialog center">
+    <button class="close" data-close="successModal" aria-label="Tutup">×</button>
+    <div class="checkmark">✓</div>
+    <h2 id="successTitle">BERHASIL</h2>
+    <p id="successMessage">Verifikasi berhasil diproses.</p>
+    <button class="btn primary" style="margin-top:12px;width:100%" data-close="successModal">SELESAI</button>
+  </div>
+</div>
+
+<div class="modal" id="limitModal" role="dialog" aria-modal="true" aria-labelledby="limitTitle">
+  <div class="dialog">
+    <button class="close" data-close="limitModal" aria-label="Tutup">×</button>
+    <h2 id="limitTitle">Limit harian tercapai</h2>
+    <p>YAHH ANDA SUDAH MENCAPAI BATAS LIMIT REQUEST NYA, SILAHKAN TUNGGU LIMIT DI RESET JAM 00.00 AGAR DAPAT 25 LIMIT</p>
+    <button class="btn secondary" style="width:100%;margin-top:9px" data-close="limitModal">TUTUP</button>
+  </div>
+</div>
+
+<div class="modal" id="vipModal" role="dialog" aria-modal="true" aria-labelledby="vipTitle">
+  <div class="dialog">
+    <button class="close" data-close="vipModal" aria-label="Tutup">×</button>
+    <h2 id="vipTitle">QRIS</h2>
+    <p>Scan QRIS di bawah ini.</p>
+        <div id="invoiceStatus" class="qris-invoice-status" role="status" aria-live="polite">Siapkan pembayaran QRIS…</div>
+    <img class="qris" id="qrisImage" alt="QRIS pembayaran RANZ — tekan untuk memperbesar" loading="lazy" tabindex="0" role="button" aria-label="Perbesar gambar QRIS">
+
+    <div id="qrisExpiredAt" class="muted" role="status" aria-live="polite" style="text-align:center;margin:8px 0 14px;font-weight:700">Waktu expired akan ditampilkan di sini</div>
+    <div class="actions">
+      <button class="btn danger" id="cancelVipButton" type="button">TUTUP QRIS</button>
+      <a class="btn secondary" id="downloadButton" href="#" download="RANZ-QRIS.jpeg">DOWNLOAD GAMBAR QRIS KE GALERI</a>
+      
+    </div>
+      </div>
+</div>
+<div class="qris-lightbox" id="qrisLightbox" aria-hidden="true" role="dialog" aria-label="QRIS ukuran besar">
+  <button type="button" id="qrisLightboxClose" aria-label="Tutup gambar QRIS">×</button>
+  <img id="qrisLargeImage" alt="QRIS pembayaran RANZ ukuran besar">
+</div>
+
+<nav class="bottom-nav" id="neoNav" aria-label="Navigasi utama">
+  <button class="nav-item active" data-page="neoDashboard" type="button">
+    <span class="icon-bg">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+    </span><span>Beranda</span>
+  </button>
+  <button class="nav-item" data-page="generator" type="button">
+    <span class="am-icon-container">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 75 25 A 35 35 0 1 0 75 75" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M 55 45 C 55 35, 40 35, 40 50 C 40 65, 55 65, 55 55 L 55 65 M 55 45 L 55 65" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </span><span class="long-text">AM PREM<br>GENERATOR</span>
+  </button>
+  <button class="nav-item" data-page="neoHistory" type="button">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline><path d="M3 12a9 9 0 1 0 3-6.7"></path><polyline points="3 3 3 8 8 8"></polyline></svg><span>Riwayat</span>
+  </button>
+  <button class="nav-item" data-page="neoProfile" type="button">
+    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>Profil</span>
+  </button>
+</nav>
+
+<div class="modal" id="neoQrModal" role="dialog" aria-modal="true">
+ <div class="dialog center"><button class="close" id="neoQrClose">×</button><h2>QR WEBSITE</h2>
+ <p id="neoQrMessage">URL gambar QR website belum dikonfigurasi.</p>
+ <img id="neoWebsiteQr" class="qris" alt="QR website" hidden></div>
+</div>
+
+
+
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const main = document.querySelector("main");
+ const footer = document.querySelector("footer");
+ let ranzPreviousPage = "neoDashboard";
+ function showPage(id) {
+  if (id !== "neoAI") {
+   const activePage = document.querySelector(".neo-page.active");
+   if (activePage && activePage.id !== "neoAI") ranzPreviousPage = activePage.id;
+  }
+  document.querySelectorAll(".neo-page").forEach(x => x.classList.toggle("active", x.id === id));
+  const gen = id === "generator";
+  if (main) main.style.display = gen ? "" : "none";
+  if (footer) footer.style.display = gen ? "" : "none";
+  if (window.ranzQrButton) {
+   window.ranzQrButton.style.display = id === "neoDashboard" ? "grid" : "none";
+  }
+  document.querySelectorAll("#neoNav button").forEach(x => x.classList.toggle("active", x.dataset.page === id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id === "neoProfile") {
+   $("neoRole").textContent = $("role")?.textContent || "USER";
+   $("neoProfileId").textContent = $("profileId")?.textContent || "Profil anonim";
+  }
+  if(id === "neoHistory") renderHistory();
+ }
+ document.querySelectorAll("#neoNav button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.page === "generator") {
+   showPage("generator");
+   return;
+  }
+  showPage(b.dataset.page);
+ }));
+ $("neoToGenerator").addEventListener("click", () => { showPage("generator"); });
+
+
+ const intro = $("neoIntro");
+ let timer;
+ function skip(){
+  clearTimeout(timer);
+  if (!intro) return;
+  intro.classList.add("hide");
+  setTimeout(() => intro.remove(),850);
+ }
+ const skipButton = $("neoSkip");
+ if (intro && skipButton) {
+  skipButton.addEventListener("click",skip);
+  timer=setTimeout(skip,5000);
+ }
+
+ function clock(){
+  const d=new Date();
+  $("neoClock").textContent=new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(d);
+  $("neoDate").textContent=new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d);
+ }
+
+ clock();setInterval(clock,1000);
+ const gb=n=>(n/1073741824).toFixed(2)+" GB";
+ async function stats(){
+  try{
+   const r=await fetch("/api/system-stats",{cache:"no-store"});if(!r.ok)throw Error();
+   const d=await r.json();
+   $("neoCpu").textContent=d.cpuCount+" core";
+   $("neoCpuSub").textContent="Load: "+Number(d.load).toFixed(2);
+   $("neoRam").textContent=gb(d.memoryTotal-d.memoryFree);
+   $("neoRamSub").textContent="dari "+gb(d.memoryTotal);
+   if(d.disk?.total){$("neoDisk").textContent=((d.disk.total-d.disk.free)/d.disk.total*100).toFixed(1)+"%";$("neoDiskSub").textContent=gb(d.disk.total-d.disk.free)+" / "+gb(d.disk.total)}
+   else $("neoDisk").textContent="Tidak tersedia";
+  }catch{$("neoCpu").textContent="Offline";$("neoRam").textContent="Offline";$("neoDisk").textContent="Offline"}
+ }
+
+ async function accountStats(){
+  const ids=["neoTotalUsers","neoTotalVip","neoTotalRegular","neoTotalRequests"];
+  try{
+   const r=await fetch("/api/dashboard-stats",{cache:"no-store"});
+   if(!r.ok)throw Error("HTTP "+r.status);
+   const d=await r.json();
+   if(!d.status)throw Error("Data statistik tidak valid");
+   $(ids[0]).textContent=Number(d.totalUsers).toLocaleString("id-ID");
+   $(ids[1]).textContent=Number(d.totalVip).toLocaleString("id-ID");
+   $(ids[2]).textContent=Number(d.totalRegular).toLocaleString("id-ID");
+   $(ids[3]).textContent=Number(d.totalRequests).toLocaleString("id-ID");
+  }catch(e){
+   ids.forEach(id=>$(id).textContent="Tidak tersedia");
+   console.error("Statistik dashboard:",e);
+  }
+ }
+
+ $("neoRefresh").addEventListener("click",stats);stats();setInterval(stats,10000);accountStats();setInterval(accountStats,15000);
+ async function weather(){
+  try{
+   const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=-6.7063&longitude=108.557&current=temperature_2m,weather_code");
+   if(!r.ok)throw Error();const d=await r.json(),c=d.current;
+   const labels={0:"Cerah",1:"Cerah berawan",2:"Berawan",3:"Mendung",45:"Berkabut",48:"Berkabut",51:"Gerimis",53:"Gerimis",55:"Gerimis",61:"Hujan",63:"Hujan",65:"Hujan lebat",80:"Hujan lokal",95:"Badai petir"};
+   $("neoWeather").textContent=c.temperature_2m+"°C";$("neoWeatherSub").textContent=labels[c.weather_code]||"Cuaca terkini";
+  }catch{$("neoWeather").textContent="—";$("neoWeatherSub").textContent="Tidak tersedia"}
+ }
+ weather();
+
+ function getHistory(){try{return JSON.parse(localStorage.getItem("ranz-ai-history")||"[]")}catch{return []}}
+ function saveHistory(a){try{localStorage.setItem("ranz-ai-history",JSON.stringify(a.slice(-40)))}catch{}}
+ function renderHistory(){
+  const box=$("neoHistoryList");box.replaceChildren();const a=getHistory();
+  if(!a.length){box.textContent="Belum ada percakapan.";return}
+  a.slice().reverse().forEach(x=>{const p=document.createElement("p");p.textContent=(x.role==="user"?"LU: ":"AI: ")+x.text;box.appendChild(p)});
+ }
+ $("neoClearHistory").addEventListener("click",()=>{saveHistory([]);renderHistory()});
+
+ const modal=$("neoQrModal"),btn=document.createElement("button");
+ btn.type="button";btn.innerHTML='<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v2M14 20h2M20 19v2"/></svg>';btn.title="QR website";btn.setAttribute("aria-label","QR website");
+ btn.style.cssText="position:fixed;right:16px;top:88px;z-index:1100;width:46px;height:46px;display:grid;place-items:center;background:#fff;color:#111;border:3px solid #111;box-shadow:4px 4px 0 #111";
+ btn.addEventListener("click",()=>modal.classList.add("open"));window.ranzQrButton=btn;document.body.appendChild(btn);
+ $("neoQrClose").addEventListener("click",()=>modal.classList.remove("open"));
+ modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+ 
+(async function loadWebsiteQr() {
+  const message = $("neoQrMessage");
+  const image = $("neoWebsiteQr");
+
+  try {
+    const response = await fetch("/api/public-settings", { cache: "no-store" });
+    if (!response.ok) throw new Error("API settings gagal");
+
+    const settings = await response.json();
+    const imageUrl = String(settings.websiteQrImageUrl || "").trim();
+    const targetUrl = String(settings.websiteQrTargetUrl || "").trim();
+
+    let qrImage;
+    try {
+      qrImage = new URL(imageUrl, window.location.origin);
+    } catch {
+      image.hidden = true;
+      message.textContent = "URL gambar QR tidak valid.";
+      return;
+    }
+
+    if (
+      qrImage.origin !== window.location.origin ||
+      qrImage.pathname !== "/MEDIA/website-qr.jpg"
+    ) {
+      image.hidden = true;
+      message.textContent = "Gambar QR harus tersedia di folder MEDIA website.";
+      return;
+    }
+
+    let target;
+    try {
+      target = new URL(targetUrl);
+    } catch {
+      throw new Error("URL tujuan QR tidak valid");
+    }
+    if (target.protocol !== "https:") {
+      throw new Error("URL tujuan QR harus menggunakan HTTPS");
+    }
+
+    image.hidden = true;
+    image.onload = () => {
+      image.hidden = false;
+      message.textContent = "Scan QR atau klik gambar untuk membuka website.";
+    };
+    image.onerror = () => {
+      image.hidden = true;
+      message.textContent = "Gambar QR gagal dimuat. Periksa file public/MEDIA/website-qr.jpg.";
+    };
+    image.onclick = () => window.open(target.href, "_blank", "noopener,noreferrer");
+    image.style.cursor = "pointer";
+    image.title = "Klik untuk membuka website";
+    image.src = imageUrl;
+  } catch (error) {
+    image.hidden = true;
+    message.textContent = "Konfigurasi QR website gagal dimuat.";
+    console.error("Website QR:", error);
+  }
+})();
+
+async function copyProfileId() {
+  const value = $("profileId")?.textContent?.trim();
+
+  if (!value || value === "—" || value === "Memuat profil…") {
+    window.fallToast("ID profil belum selesai dimuat.", "error");
+    return;
+  }
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = value;
+      field.style.position = "fixed";
+      field.style.left = "-9999px";
+      document.body.appendChild(field);
+      field.select();
+      const ok = document.execCommand("copy");
+      field.remove();
+      if (!ok) throw new Error("Salin ID gagal");
+    }
+
+    document.querySelectorAll("[data-copy-profile-id]").forEach(button => {
+      const original = button.textContent;
+      button.textContent = "ID TERSALIN ✓";
+      setTimeout(() => { button.textContent = original; }, 1800);
+    });
+  } catch (error) {
+    console.error(error);
+    window.fallToast("ID gagal disalin. Coba lagi.", "error");
+  }
+}
+
+document.querySelectorAll("[data-copy-profile-id]").forEach(button => {
+  button.addEventListener("click", copyProfileId);
+});
+
+showPage("neoDashboard");
+})();
+</script>
+
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const state = { step: 1, busy: false, profile: null, email: "" };
+  let QRIS_URL = "";
+  $("qrisImage").removeAttribute("src");
+  $("downloadButton").href = "#";
+
+  async function api(url, options = {}) {
+    const response = await fetch(url, {
+      credentials: "same-origin",
+      cache: "no-store",
+      ...options,
+      headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+    });
+    let data;
+    try { data = await response.json(); }
+    catch { throw new Error("Respons server tidak dapat dibaca."); }
+    return { response, data };
+  }
+
+  function showStatus(message, type = "") {
+    const el = $("status");
+    el.textContent = message || "";
+    el.className = "status" + (message ? " show" : "") + (type ? " " + type : "");
+  }
+
+  function modal(id, open = true) {
+    $(id).classList.toggle("open", open);
+  }
+
+  function setBusy(busy) {
+    state.busy = busy;
+    $("mainButton").disabled = busy;
+    $("mainButton").textContent = busy ? "MEMPROSES…" :
+      state.step === 1 ? "SEND MAGIC LINK ↗" : "VERIFIKASI AKUN ✓";
+  }
+
+  function rupiah(value) {
+    return "Rp" + Number(value || 0).toLocaleString("id-ID");
+  }
+  function updateProfile(p) {
+    if (!p) return;
+    state.profile = p;
+    const profileName = document.querySelector("#neoProfile .profile-title");
+    if (profileName) {
+      profileName.replaceChildren(document.createTextNode(p.username || "USER"));
+      if (p.verified === true) {
+        const badge = document.createElement("span");
+        badge.className = "verified-badge";
+        badge.title = "Verified Developer";
+        badge.setAttribute("aria-label", "Verified Developer");
+        badge.innerHTML = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 1.5L14.1 3.2L16.8 3L18 5.5L20.5 6.7L20.3 9.4L22 11.5L20.3 13.6L20.5 16.3L18 17.5L16.8 20L14.1 19.8L12 21.5L9.9 19.8L7.2 20L6 17.5L3.5 16.3L3.7 13.6L2 11.5L3.7 9.4L3.5 6.7L6 5.5L7.2 3L9.9 3.2L12 1.5Z"/><path d="M10.6 16L6.4 11.8L8 10.2L10.6 12.8L16 7.4L17.6 9L10.6 16Z" fill="#fff"/></svg>';
+        profileName.append(" ", badge);
+      }
+    }
+    const avatar = document.querySelector("#neoProfile .avatar");
+    const developer = p.role === "DEVELOPER" && p.limit === "UNLIMITED";
+    $("profileId").textContent = p.id || "—";
+    $("role").textContent = p.role || "USER";
+    $("remaining").textContent = developer ? "UNLIMITED" : Number(p.remaining ?? 0);
+    $("limit").textContent = developer ? "UNLIMITED" : Number(p.limit ?? 0);
+    $("used").textContent = developer ? "—" : Number(p.used ?? 0) + " request";
+    const limit = Math.max(1, Number(p.limit || 1));
+    $("meterFill").style.width = developer
+      ? "100%"
+      : Math.max(0, Math.min(100, Number(p.used || 0) / limit * 100)) + "%";
+
+
+  }
+
+
+  let currentInvoiceId = "";
+  let invoiceBusy = false;
+  function invoiceMessage(text, kind) {
+    $("invoiceStatus").textContent = text;
+    $("invoiceStatus").dataset.kind = kind || "";
+  }
+  function openVipModal() {
+    modal("vipModal");
+    if (!currentInvoiceId) createVipInvoice();
+  }
+  async function createVipInvoice() {
+    if (invoiceBusy || currentInvoiceId) return;
+    invoiceBusy = true;
+    invoiceMessage("Memuat QRIS…","loading");
+    try {
+      const {response,data} = await api("/api/vip/invoice", {
+        method:"POST",body:JSON.stringify({})
+      });
+      if (!response.ok || !data.status || !data.invoice) {
+        invoiceMessage(data.message || "Gagal memuat QRIS.","error");
+        return;
+      }
+      const i = data.invoice;
+      currentInvoiceId = i.invoice_id;
+      QRIS_URL = i.qris_image || "";
+function startQrisExpiryCountdown(expiredAt) {
+  const el = document.getElementById("qrisExpiredAt");
+  if (window.qrisExpiryTimer) {
+    clearInterval(window.qrisExpiryTimer);
+    window.qrisExpiryTimer = null;
+  }
+  if (!el) return;
+
+  const expiry = Date.parse(expiredAt || "");
+  if (!Number.isFinite(expiry)) {
+    el.textContent = "Waktu expired tidak valid dari provider.";
+    return;
+  }
+
+  const formatter = new Intl.DateTimeFormat("id-ID", {
+    timeZone: "Asia/Jakarta",
+    day: "2-digit", month: "2-digit", year: "numeric",
+    hour: "2-digit", minute: "2-digit", second: "2-digit",
+    hourCycle: "h23"
+  });
+
+  function update() {
+    const now = Date.now();
+    const remaining = expiry - now;
+    const timeText = formatter.format(new Date(expiry));
+    if (remaining <= 0) {
+      el.textContent = "WAKTU EXPIRED: " + timeText + " WIB · WAKTU HABIS — MEMERIKSA STATUS PROVIDER";
+      clearInterval(window.qrisExpiryTimer);
+      window.qrisExpiryTimer = null;
+      return;
+    }
+
+    const totalSeconds = Math.floor(remaining / 1000);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    const countdown = hours > 0
+      ? `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`
+      : `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+    el.textContent = `EXPIRED: ${timeText} WIB · SISA WAKTU: ${countdown}`;
+  }
+
+  update();
+  window.qrisExpiryTimer = setInterval(update, 1000);
+}
+
+      startQrisExpiryCountdown(i.expired_at);
+      if (QRIS_URL) {
+        $("qrisImage").src = QRIS_URL;
+        $("downloadButton").href = QRIS_URL;
+      }
+      invoiceMessage("QRIS siap dipindai.","pending");
+    } catch {
+      invoiceMessage("Koneksi gagal saat memuat QRIS.","error");
+    } finally {
+      invoiceBusy = false;
+    }
+  }
+  function cancelVip() { modal("vipModal",false); }
+  $("cancelVipButton").addEventListener("click",cancelVip);
+
+  async function loadProfile() {
+    try {
+      const { response, data } = await api("/api/profile");
+      if (response.ok && data.status) updateProfile(data.profile);
+      else showStatus(data.message || "Gagal memuat profil.", "error");
+    } catch {
+      showStatus("Server belum dapat dihubungi. Coba muat ulang halaman.", "error");
+    }
+  }
+
+  function setStep(step) {
+    state.step = step;
+    $("linkArea").hidden = step !== 2;
+    $("backButton").hidden = step !== 2;
+    $("formTitle").textContent = step === 1 ? "Aktivasi akun" : "Verifikasi Magic Link";
+    $("formDesc").textContent = step === 1
+      ? "Masukkan email akun yang ingin diproses."
+      : "Buka email Anda, salin Magic Link yang diterima, lalu tempel di bawah.";
+    $("step1").classList.toggle("active", step === 1);
+    $("step2").classList.toggle("active", step === 2);
+    $("step3").classList.toggle("active", step === 3);
+    setBusy(false);
+    showStatus("");
+  }
+
+  async function submit() {
+    if (state.busy) return;
+    const email = $("email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+      showStatus("Masukkan alamat email yang valid.", "error");
+      $("email").focus();
+      return;
+    }
+    if (state.profile && Number(state.profile.remaining) <= 0) {
+      modal("limitModal");
+      return;
+    }
+    if (state.step === 2) {
+      const link = $("magicLink").value.trim();
+      if (!link) {
+        showStatus("Tempel Magic Link terlebih dahulu.", "error");
+        $("magicLink").focus();
+        return;
+      }
+      let parsed;
+      try { parsed = new URL(link); }
+      catch {
+        showStatus("Magic Link harus berupa URL lengkap.", "error");
+        return;
+      }
+      if (!["https:"].includes(parsed.protocol)) {
+        showStatus("Gunakan Magic Link HTTPS yang diterima melalui email.", "error");
+        return;
+      }
+    }
+
+    setBusy(true);
+    showStatus(state.step === 1 ? "Mengirim permintaan Magic Link…" : "Memverifikasi akun…");
+    try {
+      const endpoint = state.step === 1 ? "/api/magic-link/send" : "/api/magic-link/verify";
+      const body = state.step === 1 ? { email } : { email, link: $("magicLink").value.trim() };
+      const { response, data } = await api(endpoint, {
+        method: "POST",
+        body: JSON.stringify(body)
+      });
+      if (data.profile) updateProfile(data.profile);
+      if (response.status === 429 || data.code === "DAILY_LIMIT_REACHED") {
+        showStatus(data.message || "Limit harian tercapai.", "error");
+        modal("limitModal");
+        return;
+      }
+      if (!response.ok || data.status !== true) {
+        showStatus(data.message || "Permintaan gagal. Periksa data dan coba lagi.", "error");
+        return;
+      }
+      if (state.step === 1) {
+        state.email = email;
+        setStep(2);
+        showStatus(data.message || "Permintaan berhasil dikirim. Periksa email Anda.", "good");
+        $("magicLink").focus();
+      } else {
+        const result = data.result || {};
+        if (result.status !== "Premium Active") {
+          showStatus(data.message || "Status Premium belum terkonfirmasi.", "error");
+          return;
+        }
+        setStep(3);
+        updateProfile(data.profile);
+        $("successMessage").textContent = data.message || "Verifikasi dan Premium berhasil diaplikasikan!";
+        modal("successModal");
+        await loadProfile();
+      }
+    } catch {
+      showStatus("Koneksi ke server gagal. Coba lagi beberapa saat.", "error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  $("mainButton").addEventListener("click", submit);
+  $("backButton").addEventListener("click", () => setStep(1));
+  $("email").addEventListener("keydown", e => {
+    if (e.key === "Enter") submit();
+  });
+  $("magicLink").addEventListener("keydown", e => {
+    if (e.ctrlKey && e.key === "Enter") submit();
+  });
+  $("vipButton").addEventListener("click", openVipModal);
+  document.querySelectorAll("[data-close]").forEach(el => {
+    el.addEventListener("click", () => modal(el.dataset.close, false));
+  });
+  document.querySelectorAll(".modal").forEach(el => {
+    el.addEventListener("click", e => {
+      if (e.target === el) modal(el.id, false);
+    });
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach(el => modal(el.id, false));
+  });
+  const lightbox = $("qrisLightbox");
+  const largeImage = $("qrisLargeImage");
+
+  function openQrisLightbox() {
+    if (QRIS_URL) largeImage.src = QRIS_URL;
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+  }
+  function closeQrisLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+  }
+
+  $("qrisImage").addEventListener("click", openQrisLightbox);
+  $("qrisImage").addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openQrisLightbox();
+    }
+  });
+  $("qrisLightboxClose").addEventListener("click", closeQrisLightbox);
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) closeQrisLightbox();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeQrisLightbox();
+  });
+
+  loadProfile();
+})();
+</script>
+
+<script>
+(() => {
+  const badge = document.getElementById("systemStatus");
+  if (!badge) return;
+
+  async function checkBackend() {
+    try {
+      const response = await fetch("/api/health", {
+        cache: "no-store",
+        credentials: "same-origin",
+        signal: AbortSignal.timeout(5000)
+      });
+      const data = await response.json();
+      const online = response.ok && data.status === true;
+      badge.dataset.status = online ? "online" : "offline";
+      badge.querySelector(".status-label").textContent =
+        online ? "SYSTEM ONLINE" : "SYSTEM OFFLINE";
+    } catch (_) {
+      badge.dataset.status = "offline";
+      badge.querySelector(".status-label").textContent = "SYSTEM OFFLINE";
+    }
+  }
+
+  checkBackend();
+  setInterval(checkBackend, 10000);
+})();
+</script>
+
+
+<script>
+(() => {
+  "use strict";
+  const nav = document.getElementById("neoNav");
+  if (!nav) return;
+
+  let lastY = window.scrollY;
+  let ticking = false;
+  const threshold = 10;
+
+  function updateNav() {
+    const y = window.scrollY;
+    if (y <= 40 || y < lastY - threshold) {
+      nav.classList.remove("nav-autohide-hidden");
+    } else if (y > lastY + threshold) {
+      nav.classList.add("nav-autohide-hidden");
+    }
+    lastY = y;
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updateNav);
+  }, { passive: true });
+
+  window.addEventListener("pageshow", () => {
+    if (window.scrollY <= 40) nav.classList.remove("nav-autohide-hidden");
+  });
+})();
+</script>
+<script>
+(() => {
+  const island = document.getElementById("ranzDynamicIsland");
+  if (!island) return;
+  let lastY = window.scrollY, ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      if (y < 40 || y < lastY - 8) island.classList.remove("hidden");
+      else if (y > lastY + 8) island.classList.add("hidden");
+      lastY = y;
+      ticking = false;
+    });
+  }, {passive:true});
+})();
+</script>
+
+
+<script>
+(() => {
+  "use strict";
+  const key = "ranz_wa_popup_shown";
+  let frame;
+
+  function showWhatsAppPopup() {
+    try {
+      if (sessionStorage.getItem(key) === "1") return;
+      sessionStorage.setItem(key, "1");
+    } catch (_) {
+      return;
+    }
+
+    frame = document.createElement("iframe");
+    frame.id = "ranzWaPopupFrame";
+    frame.title = "Undangan Channel WhatsApp";
+    frame.src = "/whatsapp-popup.html";
+    frame.setAttribute("allow", "gyroscope");
+    frame.style.cssText = [
+      "position:fixed", "inset:0", "width:100%", "height:100%",
+      "border:0", "z-index:99999", "background:transparent"
+    ].join(";");
+
+    document.body.appendChild(frame);
+  }
+
+  window.addEventListener("message", event => {
+    if (event.origin !== window.location.origin) return;
+    if (event.source !== frame?.contentWindow) return;
+    if (event.data?.type !== "wa-popup-closed") return;
+    frame.remove();
+    frame = null;
+  });
+
+  // Tampilkan setelah intro dashboard selesai atau setelah batas waktu aman.
+  const intro = document.getElementById("neoIntro");
+  if (intro && !intro.classList.contains("hide")) {
+    const observer = new MutationObserver(() => {
+      if (!document.getElementById("neoIntro") ||
+          document.getElementById("neoIntro").classList.contains("hide")) {
+        observer.disconnect();
+        setTimeout(showWhatsAppPopup, 350);
+      }
+    });
+    observer.observe(intro, { attributes: true, attributeFilter: ["class"] });
+    setTimeout(() => {
+      observer.disconnect();
+      showWhatsAppPopup();
+    }, 6500);
+  } else {
+    setTimeout(showWhatsAppPopup, 900);
+  }
+})();
+</script>
+
+
+
+
+<div id="ranzMenuOverlay" aria-hidden="true">
+  <nav id="ranzMenuDrawer" aria-label="Menu tambahan">
+    <button id="ranzMenuClose" type="button">✕ &nbsp; TUTUP MENU</button>
+    <h2>RANZ MENU</h2>
+    <p>AM PREMIUM SERVICE</p>
+    <a href="/" id="ranzMenuHome"><span>⌂</span> BERANDA</a>
+  </nav>
+</div>
+
+<script id="ranzHamburgerScript">
+(() => {
+  const toggle = document.getElementById('ranzMenuToggle');
+  const overlay = document.getElementById('ranzMenuOverlay');
+  const close = document.getElementById('ranzMenuClose');
+  const toolsLink = document.getElementById('ranzMenuTools');
+  const toolsPopup = document.getElementById('ranzToolsPopup');
+  const toolsText = document.getElementById('ranzToolsPopupText');
+  if (!toggle || !overlay || !close) return;
+
+  let toolsTypingTimer = null;
+  function openToolsPopup() {
+    setMenu(false);
+    if (!toolsPopup || !toolsText) return;
+    clearTimeout(toolsTypingTimer);
+    toolsText.textContent = '';
+    toolsPopup.classList.add('open');
+    toolsPopup.setAttribute('aria-hidden', 'false');
+    const message = 'MOHON MAAF FITUR INI SEDANG DALAM PERKEMBANGAN';
+    let i = 0;
+    function typeNext() {
+      if (!toolsPopup.classList.contains('open')) return;
+      if (i < message.length) {
+        toolsText.textContent += message.charAt(i++);
+        toolsTypingTimer = setTimeout(typeNext, 65);
+      }
+    }
+    toolsTypingTimer = setTimeout(typeNext, 350);
+  }
+  function closeToolsPopup() {
+    if (!toolsPopup) return;
+    toolsPopup.classList.remove('open');
+    toolsPopup.setAttribute('aria-hidden', 'true');
+    clearTimeout(toolsTypingTimer);
+  }
+  if (toolsLink) {
+    toolsLink.addEventListener('click', event => {
+      event.preventDefault();
+      openToolsPopup();
+    });
+  }
+  const toolsPopupClose = document.getElementById('ranzToolsPopupClose');
+  if (toolsPopupClose) {
+    toolsPopupClose.addEventListener('click', closeToolsPopup);
+  }
+  if (toolsPopup) {
+    toolsPopup.addEventListener('click', event => {
+      if (event.target === toolsPopup) closeToolsPopup();
+    });
+  }
+
+  function setMenu(open) {
+    overlay.classList.toggle('open', open);
+    overlay.setAttribute('aria-hidden', String(!open));
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    toggle.textContent = open ? '✕' : '☰';
+  }
+
+  toggle.addEventListener('click', () => {
+    setMenu(!overlay.classList.contains('open'));
+  });
+  close.addEventListener('click', () => setMenu(false));
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      setMenu(false);
+      closeToolsPopup();
+    }
+  });
+  document.getElementById('ranzMenuHome').addEventListener('click', () => setMenu(false));
+})();
+</script>
+
+
+
+
+
+<script id="ranzEarthquakeScript">
+(() => {
+  const root = document.getElementById("ranzQuakeWidget");
+  if (!root) return;
+  const content = document.getElementById("fqContent");
+  const status = document.getElementById("fqStatus");
+  const safe = value => String(value ?? "—");
+  const escapeHTML = value => safe(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+  let loading = false;
+
+  async function loadEarthquake() {
+    if (loading) return;
+    loading = true;
+    try {
+      const response = await fetch("/api/public-earthquake", {
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(15000)
+      });
+      const result = await response.json();
+      if (!response.ok || result.status !== true || !result.data) {
+        throw new Error(result.message || "Data gempa belum tersedia.");
+      }
+      const q = result.data;
+      const coords = String(q.coordinates || "").match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+      const mapURL = coords
+        ? "https://www.google.com/maps/search/?api=1&query=" +
+          encodeURIComponent(coords[1] + "," + coords[2])
+        : null;
+      const quakeTime = q.datetime ? new Date(q.datetime) : null;
+      if (!quakeTime || Number.isNaN(quakeTime.getTime())) {
+        throw new Error("Waktu data gempa tidak valid.");
+      }
+      const shakeURL = typeof q.shakemap === "string" &&
+        /^https:\/\/[^/]*bmkg\.go\.id\//i.test(q.shakemap)
+        ? q.shakemap : null;
+
+      content.innerHTML = `
+       <div class="fq-main">
+        <div class="fq-mag"><small>MAGNITUDO</small><div class="fq-number">${escapeHTML(q.magnitude)}</div><small>SKALA MAGNITUDO</small></div>
+        <div class="fq-location"><small>LOKASI PUSAT GEMPA</small><strong>${escapeHTML(q.wilayah)}</strong><div style="margin-top:12px;color:#a9bfd5;font-size:11px">${escapeHTML(q.tanggal)} · ${escapeHTML(q.jam)}</div></div>
+       </div>
+       <div class="fq-grid">
+        <div class="fq-item"><small>KEDALAMAN</small><b>${escapeHTML(q.kedalaman)}</b></div>
+        <div class="fq-item"><small>WILAYAH DIRASAKAN</small><b>${escapeHTML(q.dirasakan || "Tidak tersedia")}</b></div>
+        <div class="fq-item"><small>LINTANG</small><b>${escapeHTML(q.lintang)}</b></div>
+        <div class="fq-item"><small>BUJUR</small><b>${escapeHTML(q.bujur)}</b></div>
+       </div>
+       <div class="fq-potential"><b>INFORMASI POTENSI</b><br>${escapeHTML(q.potensi || "Tidak tersedia")}</div>
+       <div class="fq-actions">
+        ${mapURL ? `<a class="fq-link" href="${mapURL}" target="_blank" rel="noopener noreferrer">⌖ LIHAT PETA</a>` : ""}
+        ${shakeURL ? `<a class="fq-link" href="${shakeURL}" target="_blank" rel="noopener noreferrer">▧ SHAKEMAP</a>` : ""}
+       </div>
+       <div style="margin-top:12px;color:#829bb5;font-size:10px">Waktu kejadian: ${escapeHTML(quakeTime.toLocaleString("id-ID",{timeZone:"Asia/Jakarta"}))} WIB</div>
+      `;
+      status.textContent = "DATA TERBARU";
+    } catch (error) {
+      status.textContent = "DATA TIDAK TERSEDIA";
+      content.innerHTML = `<div class="fq-error">${escapeHTML(error.message || "Gagal memuat data gempa.")}<br><button type="button" class="btn secondary" id="fqRetry" style="margin-top:12px">COBA LAGI ↻</button></div>`;
+      const retry = document.getElementById("fqRetry");
+      if (retry) retry.addEventListener("click", loadEarthquake);
+    } finally {
+      loading = false;
+    }
+  }
+
+  loadEarthquake();
+  setInterval(loadEarthquake, 60000);
+})();
+</script>
+
+
+
+<script id="ranzNewsScript">
+(()=>{
+ const root=document.getElementById("ranzNewsWidget");
+ if(!root||root.dataset.ready)return;
+ root.dataset.ready="1";
+
+ const track=root.querySelector("#fnTrack");
+ const status=root.querySelector("#fnStatus");
+ root.querySelector(".fn-filters")?.remove();
+ root.querySelector(".fn-live")?.remove();
+ root.querySelector(".fn-controls")?.remove();
+
+ const names={antara:"ANTARA TV",cnbc:"CNBC INDONESIA",tribun:"TRIBUN NEWS",kompas:"KOMPAS"};
+ let rows=[],index=0,timer=null,busy=false,startX=0,startY=0,dragged=false;
+
+ const make=(tag,cls,txt)=>{
+  const e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(txt)e.textContent=txt;
+  return e;
+ };
+
+ function update(){
+  if(!rows.length)return;
+  track.style.transform=`translate3d(-${index*100}%,0,0)`;
+  track.querySelectorAll(".fn-dot").forEach(dot=>{
+   const active=Number(dot.dataset.index)===index;
+   dot.classList.toggle("active",active);
+   dot.setAttribute("aria-current",active?"true":"false");
+  });
+ }
+
+ function build(){
+  track.replaceChildren();
+  if(!rows.length){
+   track.append(make("div","fn-empty","Berita belum tersedia."));
+   return;
+  }
+
+  rows.forEach((a,i)=>{
+   const card=make("a","fn-card");
+   card.href=a.link||"#";
+   card.target="_blank";
+   card.rel="noopener noreferrer";
+
+   const visual=make("div","fn-visual");
+   const media=make("div","fn-media");
+
+   if(a.thumbnail){
+    const img=make("img","fn-image");
+    img.src=a.thumbnail;
+    img.alt="";
+    img.loading=i<2?"eager":"lazy";
+    img.onerror=()=>img.remove();
+    media.append(img);
+   }else{
+    media.append(make("div","fn-no-image","RANZ NEWS"));
+   }
+
+   const dots=make("div","fn-dots");
+   const maxDots=9;
+   const start=Math.max(0,Math.min(index-Math.floor(maxDots/2),rows.length-maxDots));
+   for(let j=start;j<Math.min(rows.length,start+maxDots);j++){
+    const dot=make("button","fn-dot");
+    dot.type="button";
+    dot.dataset.index=String(j);
+    dot.setAttribute("aria-label","Halaman "+(j+1));
+    dot.addEventListener("click",e=>{
+     e.preventDefault();
+     e.stopPropagation();
+     index=j;
+     update();
+     restart();
+    });
+    dots.append(dot);
+   }
+
+   visual.append(media,dots);
+
+   const body=make("div","fn-body");
+   const meta=make("div","fn-meta");
+   meta.append(make("span","fn-source",names[a.source]||a.source));
+   if(a.category)meta.append(make("span","fn-category",a.category));
+
+   body.append(meta,make("h3","fn-title",a.title||"Berita terbaru"));
+   if(a.time)body.append(make("div","fn-time",a.time));
+   body.append(make("span","fn-read","BACA SELENGKAPNYA ↗"));
+
+   card.append(visual,body);
+   track.append(card);
+  });
+
+  update();
+ }
+
+ function move(step){
+  if(rows.length<2)return;
+  index=(index+step+rows.length)%rows.length;
+  update();
+ }
+
+ function stop(){
+  if(timer)clearInterval(timer);
+  timer=null;
+ }
+
+ function start(){
+  stop();
+  if(rows.length>1)timer=setInterval(()=>move(1),5500);
+ }
+
+ function restart(){start()}
+
+
+ let touchX=0,touchY=0,touchMoved=false,touchActive=false;
+ track.addEventListener("touchstart",e=>{
+  if(!e.touches.length)return;
+  touchX=e.touches[0].clientX;
+  touchY=e.touches[0].clientY;
+  touchMoved=false;
+  touchActive=true;
+  stop();
+ },{passive:true});
+
+ track.addEventListener("touchmove",e=>{
+  if(!touchActive||!e.touches.length)return;
+  const dx=e.touches[0].clientX-touchX;
+  const dy=e.touches[0].clientY-touchY;
+  if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.15)
+   touchMoved=true;
+ },{passive:true});
+
+ document.addEventListener("touchend",e=>{
+  if(!touchActive)return;
+  touchActive=false;
+  const t=e.changedTouches[0];
+  if(!t){start();return}
+  const dx=t.clientX-touchX;
+  const dy=t.clientY-touchY;
+  if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy)*1.1){
+   dragged=true;
+   move(dx<0?1:-1);
+   setTimeout(()=>{dragged=false},350);
+  }
+  start();
+ },{passive:true});
+
+ document.addEventListener("touchcancel",()=>{
+  if(touchActive){touchActive=false;start()}
+ },{passive:true});
+
+ track.addEventListener("click",e=>{
+  if(dragged){
+   e.preventDefault();
+   e.stopPropagation();
+   dragged=false;
+  }
+ },true);
+
+
+ root.addEventListener("mouseenter",stop);
+ root.addEventListener("mouseleave",start);
+ root.addEventListener("focusin",stop);
+ root.addEventListener("focusout",start);
+
+ async function load(){
+  if(busy)return;
+  busy=true;
+  try{
+   const r=await fetch("/api/public-news",{
+    cache:"no-store",
+    signal:AbortSignal.timeout(18000)
+   });
+   const d=await r.json();
+   if(!r.ok||d.status!==true||!Array.isArray(d.sources))
+    throw Error("Berita belum tersedia.");
+
+   rows=d.sources.flatMap(source=>
+    (source.articles||[]).map(article=>({...article,source:source.id}))
+   );
+
+   index=0;
+   build();
+   status.textContent=rows.length
+    ?"Diperbarui • "+new Date().toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta"})+" WIB"
+    :"Belum ada berita.";
+   start();
+  }catch(e){
+   status.textContent=e.message||"Gagal memuat berita.";
+   if(!rows.length)track.replaceChildren(make("div","fn-empty","Berita gagal dimuat."));
+  }finally{
+   busy=false;
+  }
+ }
+
+ load();
+ setInterval(load,120000);
+})();
+</script>
+
+<script id="ranzSocialSliderScript">
+(()=>{
+ const root=document.getElementById("ranzSocialSlider");
+ if(!root || root.dataset.ready==="1") return;
+ root.dataset.ready="1";
+ const accounts=[{"platform": "Telegram", "name": "@ranz2", "url": "https://t.me/fallstoree2", "icon": "✈"}, {"platform": "TikTok", "name": "@ranz01", "url": "https://www.tiktok.com/@ranz01", "icon": "♪"}, {"platform": "Instagram", "name": "@ranz01", "url": "https://www.instagram.com/fallstoree01", "icon": "◎"}, {"platform": "WhatsApp", "name": "INFORMATION WEBSITE AM PREM", "url": "https://whatsapp.com/channel/0029Vb9U0lr3QxRwLVN52W3C", "icon": "◉"}];
+ const track=root.querySelector(".ss-track");
+ const dots=root.querySelector(".ss-dots");
+ const count=root.querySelector(".ss-count");
+ const colors=["#ffe45c","#9cecff","#ffacd5","#a9f5a5"];
+ let index=0,timer=null,startX=0,deltaX=0;
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+ accounts.forEach((a,i)=>{
+  const card=document.createElement("a");
+  card.className="ss-card";
+  card.href=a.url;
+  card.target="_blank";
+  card.rel="noopener noreferrer";
+  card.style.setProperty("--ss-bg",colors[i]);
+  card.innerHTML=
+   '<span class="ss-platform">'+esc(a.platform)+'</span>'+
+   '<span class="ss-icon ss-icon-svg" aria-hidden="true">'+
+   ({
+    Telegram:'<svg viewBox="0 0 48 48" role="img"><circle cx="24" cy="24" r="23" fill="#229ED9"/><path fill="#fff" d="M36.8 13.5 31.9 36c-.37 1.6-1.32 2-2.68 1.25l-7.4-5.45-3.57 3.43c-.4.4-.73.73-1.5.73l.53-7.53 13.7-12.38c.6-.53-.13-.83-.93-.3L13.12 26.3l-7.25-2.27c-1.58-.5-1.62-1.58.33-2.35l28.3-10.92c1.3-.48 2.43.32 2.3 2.74Z"/></svg>',
+    TikTok:'<svg viewBox="0 0 48 48" role="img"><path fill="#25F4EE" d="M27 5h7c.4 4 2.7 7.4 7 8.5v7c-3.1-.1-6-1.1-8.5-2.8v13.1c0 7-5.7 12.2-12.7 12.2A12 12 0 0 1 8 31c0-7 6-12.4 13-12.1v7.2c-3-.6-5.8 1.6-5.8 4.7 0 2.6 2 4.5 4.6 4.5 2.9 0 4.7-2 4.7-5.2V5Z"/><path fill="#FE2C55" d="M24 8h7c.4 4 2.7 7.4 7 8.5v7c-3.1-.1-6-1.1-8.5-2.8v13.1c0 7-5.7 12.2-12.7 12.2-2.5 0-4.8-.8-6.6-2.1 2 1 4.5 1.4 6.7.8 4.5-1.1 7.1-4.7 7.1-9.2V8Z"/><path fill="#fff" d="M27 5h6.5c.2 2.3 1.2 4.5 2.8 6.1A11.6 11.6 0 0 0 41 14v6.4a19 19 0 0 1-8.5-2.8v13.2c0 6.9-5.5 12.1-12.5 12.1-2.4 0-4.6-.7-6.5-1.9a11.5 11.5 0 0 0 3.8.7c7 0 12.7-5.2 12.7-12.2V18.4a18 18 0 0 0 7 2.6v-6.5C32 13.1 28.8 9.5 27 5Z"/></svg>',
+    Instagram:'<svg viewBox="0 0 48 48" role="img"><defs><linearGradient id="ssInsta" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FFB000"/><stop offset=".48" stop-color="#F00075"/><stop offset="1" stop-color="#8134AF"/></linearGradient></defs><rect x="4" y="4" width="40" height="40" rx="12" fill="url(#ssInsta)"/><rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg>',
+    WhatsApp:'<svg viewBox="0 0 48 48" role="img"><circle cx="24" cy="24" r="22" fill="#25D366"/><path fill="#fff" d="M24 10.5A13.1 13.1 0 0 0 12.8 30.4L11 37l6.8-1.8A13.1 13.1 0 1 0 24 10.5Zm0 23.8a10.7 10.7 0 0 1-5.4-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.7 10.7 0 1 1 24 34.3Zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.4 0-.6.2-.8l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.7l-1-2.3c-.3-.6-.6-.5-.8-.5h-.7c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.7 1.1 3.1 1.3 3.3c.1.2 2.2 3.4 5.4 4.8.8.4 1.5.6 2 .7.9.3 1.7.2 2.3.1.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>'
+   }[a.platform] || '')+
+  '</span>'+
+   '<strong class="ss-name">'+esc(a.name)+'</strong>'+
+   '<span class="ss-open">BUKA AKUN ↗</span>';
+  track.appendChild(card);
+  const dot=document.createElement("button");
+  dot.type="button";
+  dot.className="ss-dot";
+  dot.setAttribute("aria-label","Buka slide "+(i+1));
+  dot.addEventListener("click",()=>go(i));
+  dots.appendChild(dot);
+ });
+ function update(){
+  track.style.transform="translate3d(-"+(index*100)+"%,0,0)";
+  [...dots.children].forEach((d,i)=>d.classList.toggle("active",i===index));
+  count.textContent="SOCIAL "+String(index+1).padStart(2,"0")+" / 04";
+ }
+ function go(n){index=(n+accounts.length)%accounts.length;update();restart();}
+ function next(){index=(index+1)%accounts.length;update();}
+ function restart(){clearInterval(timer);timer=setInterval(next,4500);}
+ root.querySelector(".ss-prev").addEventListener("click",()=>go(index-1));
+ root.querySelector(".ss-next").addEventListener("click",()=>go(index+1));
+ const win=root.querySelector(".ss-window");
+ win.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;deltaX=0;clearInterval(timer)},{passive:true});
+ win.addEventListener("touchmove",e=>{deltaX=e.touches[0].clientX-startX},{passive:true});
+ win.addEventListener("touchend",()=>{if(Math.abs(deltaX)>35)go(index+(deltaX<0?1:-1));else restart()});
+ root.addEventListener("mouseenter",()=>clearInterval(timer));
+ root.addEventListener("mouseleave",restart);
+ root.addEventListener("focusin",()=>clearInterval(timer));
+ root.addEventListener("focusout",restart);
+ document.addEventListener("visibilitychange",()=>document.hidden?clearInterval(timer):restart());
+ update();restart();
+})();
+</script>
+
+
+<script>
+(() => {
+  if (window.fallToast) return;
+  window.fallToast = (text, type = "info") => {
+    let el = document.getElementById("fallToast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "fallToast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      el.style.cssText = "position:fixed;z-index:999999;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;max-width:calc(100% - 32px);padding:13px 18px;background:#171717;color:white;border:2px solid #ffdf5d;box-shadow:4px 4px 0 #171717;font:800 13px system-ui;text-align:center;transition:opacity .2s,transform .2s";
+      document.body.appendChild(el);
+    }
+    el.textContent = String(text || "");
+    el.style.borderColor = type === "error" ? "#ff6b8a" : "#ffdf5d";
+    el.style.opacity = "1";
+    el.style.transform = "translate(-50%,0)";
+    clearTimeout(window.__fallToastTimer);
+    window.__fallToastTimer = setTimeout(() => {
+      el.style.opacity = "0";
+      el.style.transform = "translate(-50%,16px)";
+    }, 2800);
+  };
+})();
+</script>
+
+
+<div id="fsPwaInstall" role="dialog" aria-label="Install RANZ APP">
+  <img class="fs-pwa-icon" src="/icons/ranz-app-192.png" alt="RANZ">
+  <div class="fs-pwa-content">
+    <div class="fs-pwa-title">RANZ APP</div>
+    <div class="fs-pwa-desc">Pasang aplikasi resmi RANZ agar lebih mudah diakses.</div>
+    <div class="fs-pwa-actions">
+      <button class="fs-pwa-install">Install Sekarang</button>
+      <button class="fs-pwa-close">Nanti</button>
+    </div>
+  </div>
+  <button class="fs-pwa-x" aria-label="Tutup">&times;</button>
+</div>
+<script src="/pwa-install.js" defer></script>
+
+<div id="ranzSetModal" role="dialog" aria-modal="true" aria-label="Pengaturan"><div class="rs-box">
+ <div id="rsLogin"><h2>⚙ SETTINGS</h2><input id="rsPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN"><div class="rs-actions"><button class="pri" id="rsEnter" type="button">MASUK</button><button id="rsCancel" type="button">BATAL</button></div><div class="rs-msg" id="rsLoginMsg"></div></div>
+ <div id="rsPanel" hidden><h2>⚙ KELOLA STOK ID</h2>
+  <input id="rsName" maxlength="80" placeholder="Nama / ID (contoh: AM PREM 30 Hari)"><input id="rsQty" type="number" min="0" inputmode="numeric" placeholder="Jumlah stok"><input id="rsNote" maxlength="200" placeholder="Keterangan (opsional)">
+  <div class="rs-actions"><button class="pri" id="rsAdd" type="button">TAMBAH / SIMPAN ITEM</button><button id="rsClear" type="button" hidden>BATAL EDIT</button></div>
+  <div id="rsItems"></div>
+  <div class="rs-actions"><button class="pri" id="rsSave" type="button">PUBLISH STOK</button><button id="rsClose" type="button">TUTUP</button></div><div class="rs-msg" id="rsMsg"></div></div>
+</div></div>
+<script id="ranzStockScript">
+(function(){
+ const $=id=>document.getElementById(id);
+ const fmt=t=>{try{return new Date(t).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+" WIB"}catch{return ""}};
+ function row(i){const r=document.createElement("div");r.className="rs-row";const l=document.createElement("div"),b=document.createElement("b");b.textContent=i.name;l.append(b);if(i.note){const s=document.createElement("small");s.textContent=i.note;l.append(s)}const q=document.createElement("span");q.className="rs-qty"+(i.qty<=0?" zero":"");q.textContent=i.qty<=0?"HABIS":i.qty;r.append(l,q);return r}
+ function render(items,t){const box=$("ranzStockList");if(!box)return;box.replaceChildren();if(!items.length){box.innerHTML='<div class="rs-empty">Belum ada stok.</div>'}else items.forEach(i=>box.append(row(i)));$("ranzStockTime").textContent=t?"Update "+fmt(t):""}
+ async function load(){try{const r=await fetch("/api/stock",{cache:"no-store"});const d=await r.json();if(!d.status)throw 0;render(d.items||[],d.updatedAt)}catch{const b=$("ranzStockList");if(b)b.innerHTML='<div class="rs-empty">Stok tidak dapat dimuat.</div>'}}
+ load();setInterval(load,30000);
+
+ // ---- settings tersembunyi: ketuk logo RANZ 5x ----
+ let taps=0,timer=null,pin="",items=[],editing=-1;
+ const modal=$("ranzSetModal");
+ const brand=document.querySelector("#ranzMainHeader .brand");
+ if(brand)brand.addEventListener("click",e=>{e.preventDefault();taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;openModal()}});
+ function openModal(){pin="";$("rsPin").value="";$("rsLoginMsg").textContent="";$("rsLogin").hidden=false;$("rsPanel").hidden=true;modal.classList.add("open");setTimeout(()=>$("rsPin").focus(),50)}
+ function closeModal(){modal.classList.remove("open");pin="";items=[];$("rsPin").value=""}
+ async function api(path,payload){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});let d={};try{d=await r.json()}catch{}return d}
+ async function enter(){const v=$("rsPin").value.trim();if(!v)return;$("rsLoginMsg").textContent="Memeriksa…";const d=await api("/api/stock/auth",{pin:v});if(!d.status){$("rsLoginMsg").textContent=d.message||"PIN salah.";return}pin=v;$("rsPin").value="";const cur=await (await fetch("/api/stock",{cache:"no-store"})).json();items=cur.items||[];$("rsLogin").hidden=true;$("rsPanel").hidden=false;$("rsMsg").textContent="";drawItems()}
+ function resetForm(){$("rsName").value="";$("rsQty").value="";$("rsNote").value="";editing=-1;$("rsClear").hidden=true}
+ function drawItems(){const box=$("rsItems");box.replaceChildren();if(!items.length){box.innerHTML='<div class="rs-empty">Belum ada item.</div>';return}
+  items.forEach((it,idx)=>{const w=document.createElement("div");w.className="rs-item";const t=document.createElement("div");const b=document.createElement("b");b.textContent=it.name+" — "+it.qty;t.append(b);if(it.note){const s=document.createElement("small");s.textContent=" · "+it.note;t.append(s)}
+   const a=document.createElement("div");a.className="rs-actions";const e=document.createElement("button");e.type="button";e.textContent="EDIT";e.onclick=()=>{editing=idx;$("rsName").value=it.name;$("rsQty").value=it.qty;$("rsNote").value=it.note||"";$("rsClear").hidden=false};
+   const d=document.createElement("button");d.type="button";d.className="del";d.textContent="HAPUS";d.onclick=()=>{items.splice(idx,1);resetForm();drawItems();$("rsMsg").textContent="Belum dipublish — tekan PUBLISH STOK."};a.append(e,d);w.append(t,a);box.append(w)})}
+ function addItem(){const name=$("rsName").value.trim();if(!name){$("rsMsg").textContent="Nama / ID wajib diisi.";return}const it={name,qty:Math.max(0,parseInt($("rsQty").value,10)||0),note:$("rsNote").value.trim()};if(editing>=0)items[editing]={...items[editing],...it};else items.push(it);resetForm();drawItems();$("rsMsg").textContent="Belum dipublish — tekan PUBLISH STOK."}
+ async function save(){$("rsMsg").textContent="Menyimpan…";const d=await api("/api/stock/save",{pin,items});if(!d.status){$("rsMsg").textContent=d.message||"Gagal menyimpan.";return}items=d.items;drawItems();render(d.items,d.updatedAt);$("rsMsg").textContent="✔ Stok berhasil dipublish."}
+ $("rsEnter").onclick=enter;$("rsPin").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});$("rsCancel").onclick=closeModal;$("rsClose").onclick=closeModal;$("rsAdd").onclick=addItem;$("rsClear").onclick=()=>{resetForm()};$("rsSave").onclick=save;
+ modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+})();
+</script>
+</body>
+</html>

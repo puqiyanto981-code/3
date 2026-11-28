@@ -1,0 +1,705 @@
+:root{--neo-yellow:#ffde00;--neo-blue:#0051ff;--neo-ink:#101010;--neo-white:#fff}
+body.neo{color:var(--neo-ink);background:var(--neo-yellow);font-family:Inter,system-ui,sans-serif}
+body.neo:before{color:#111;opacity:.035;z-index:0}
+body.neo>header,body.neo>section{position:relative;z-index:1}
+body.neo header{border-bottom:3px solid #111}
+body.neo .brand{background:none;color:#111}
+body.neo .brand small{color:#333}
+body.neo .pill{background:#fff;color:#111;border:2px solid #111;border-radius:4px}
+body.neo .hero{padding-top:30px}
+body.neo .eyebrow{background:#fff;color:#111;border:2px solid #111;border-radius:4px}
+body.neo .grad{background:none;color:var(--neo-blue)}
+body.neo .panel,body.neo .dialog{background:#fff;color:#111;border:3px solid #111;border-radius:5px;box-shadow:7px 7px 0 #111}
+body.neo .muted,body.neo .sub,body.neo .dialog p{color:#444}
+body.neo input,body.neo textarea{background:#fff;color:#111;border:2px solid #111;border-radius:4px}
+body.neo .btn{border:2px solid #111;border-radius:4px;box-shadow:3px 3px 0 #111}
+body.neo .primary{background:var(--neo-blue);color:#fff}
+body.neo .secondary{background:#fff;color:#111;border-color:#111}
+body.neo .role{background:var(--neo-blue);color:#fff;border:2px solid #111;border-radius:3px}
+body.neo .vip{background:#fff4a6;border:2px solid #111;border-radius:4px}
+body.neo .step{border:2px solid #111;border-radius:3px;color:#444}
+body.neo .step.active{background:var(--neo-yellow);color:#111;border-color:#111}
+.neo-page{display:none;min-height:65vh;padding:22px 0 110px;animation:neo-in .3s ease both}
+.neo-page.active{display:block}
+.neo-card{background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:18px;margin:14px 0}
+.neo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.neo-stat{background:#fff;border:3px solid #111;padding:14px;box-shadow:4px 4px 0 #111;min-width:0}
+.neo-stat strong{display:block;font-size:clamp(20px,5vw,30px);overflow-wrap:anywhere}
+.neo-label{font-size:11px;font-weight:900;letter-spacing:1px}
+.neo-clock{font-size:clamp(34px,10vw,58px);font-weight:950;letter-spacing:-2px}
+.neo-nav{position:fixed;z-index:20;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-around;gap:2px;padding:10px 5px;background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111}
+.neo-nav button{flex:1;min-width:0;border:0;background:transparent;color:#111;font-size:10px;font-weight:900;padding:8px 1px;display:grid;justify-items:center;gap:4px}
+.neo-nav button.active{background:var(--neo-yellow)}
+.neo-nav .neo-ai-button{flex:0 0 56px;width:56px;height:56px;border:3px solid #111;border-radius:50%;background:var(--neo-blue);color:#fff;font-size:20px;box-shadow:3px 3px 0 #111;margin-top:-32px}
+.neo-chat{height:min(48vh,440px);min-height:230px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:12px;background:#f4f4f4;border:3px solid #111}
+.neo-bubble{max-width:88%;padding:11px 13px;border:2px solid #111;box-shadow:3px 3px 0 #111;white-space:pre-wrap;overflow-wrap:anywhere;animation:neo-in .2s ease}
+.neo-bubble.user{align-self:flex-end;background:#cfe0ff}
+.neo-bubble.ai{align-self:flex-start;background:#fff}
+.neo-compose{display:flex;gap:9px;margin-top:12px}
+.neo-compose input{min-width:0}
+.neo-compose button{flex:0 0 54px;background:var(--neo-blue);color:white;border:3px solid #111;box-shadow:3px 3px 0 #111;font-weight:900}
+.neo-dots span{display:inline-block;animation:neo-dot .8s infinite alternate;margin-right:4px}
+.neo-dots span:nth-child(2){animation-delay:.2s}.neo-dots span:nth-child(3){animation-delay:.4s}
+.neo-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;text-align:center;background:var(--neo-yellow);transition:transform .8s ease}
+.neo-intro.hide{transform:translateY(-110%)}
+.neo-intro-inner{padding:25px}
+.neo-logo{width:72px;height:72px;display:grid;place-items:center;margin:0 auto 20px;background:linear-gradient(140deg,#0051ff,#6bc5ff);border:4px solid #111;box-shadow:6px 6px 0 #111;font-size:42px;font-weight:1000;color:white;animation:neo-pulse 1s infinite alternate}
+.neo-spinner{width:38px;height:38px;border:5px solid #111;border-top-color:#ff4da6;border-radius:50%;animation:neo-spin .7s linear infinite;margin:0 auto 18px}
+.neo-intro h2{font-size:clamp(22px,7vw,38px);font-weight:1000;letter-spacing:-1px}
+.neo-intro p{font-size:12px;font-weight:900}
+.neo-intro button{background:#fff;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:10px 25px;font-weight:900}
+.neo-badge{display:inline-grid;place-items:center;width:20px;height:20px;vertical-align:middle;margin-left:5px}
+.neo-badge svg{width:100%;height:100%;fill:#1da1f2}
+@keyframes neo-spin{to{transform:rotate(360deg)}}@keyframes neo-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes neo-dot{to{opacity:.2;transform:translateY(-3px)}}@keyframes neo-pulse{to{transform:scale(1.05) rotate(-3deg)}}
+@media(max-width:650px){body.neo .wrap{width:calc(100% - 24px)}body.neo .layout{grid-template-columns:1fr;gap:12px}body.neo .hero{padding:25px 0 12px}body.neo .panel{padding:17px}.neo-grid{gap:9px}.neo-stat{padding:11px}.neo-page{padding-top:12px}.neo-nav{padding:7px 3px}.neo-nav button{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* RANZ STORY STRIP */
+#neoStoriesBar{display:block!important;padding:12px 16px;margin:0 auto 14px;max-width:1100px;overflow:hidden}
+.story-strip{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;padding:5px 2px 12px;scrollbar-width:thin}
+.story-circle{flex:0 0 70px;width:70px;display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:transparent;color:inherit;font:inherit;font-size:11px;font-weight:700;cursor:pointer;text-align:center}
+.story-avatar{width:62px;height:62px;border-radius:50%;padding:3px;border:3px solid #ff3366;background:#ffde00;display:grid;place-items:center;overflow:hidden}
+.story-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.story-plus{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#ffde00;border:3px solid #111;color:#111;font-size:30px;box-sizing:border-box}
+.story-loading{font-size:12px;align-self:center;white-space:nowrap}
+.story-modal[hidden]{display:none!important}
+.story-modal{position:fixed;inset:0;z-index:99999;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px}
+.story-modal-card{position:relative;width:min(100%,440px);max-height:90dvh;overflow:auto;background:var(--card,#fff);color:var(--text,#111);border:3px solid #111;box-shadow:7px 7px 0 #ff3366;padding:20px}
+#closeStoryModal{float:right;border:2px solid #111;background:#ffde00;font-size:18px;font-weight:900;padding:5px 10px;cursor:pointer}
+#storyUploadForm{display:grid;gap:12px;clear:both;padding-top:12px}
+#storyUploadForm input{max-width:100%;box-sizing:border-box}
+#storyViewer img,#storyViewer video{display:block;width:100%;max-height:55dvh;object-fit:contain;background:#111}
+.story-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.story-actions button{padding:8px;border:2px solid #111;background:#ffde00;color:#111;font-weight:800}
+.story-comment-list{max-height:160px;overflow:auto;font-size:13px}
+@media(max-width:480px){#neoStoriesBar{padding-inline:10px}.story-modal-card{padding:14px}.story-strip{gap:12px}}
+
+/* STORY CREATE + FULLSCREEN VIEWER */
+.story-modal[hidden],.story-create[hidden],.story-viewer-screen[hidden]{display:none!important}
+.story-modal{padding:0;background:#101010f5}
+.story-create{width:min(100%,480px);height:min(100dvh,850px);overflow:auto;background:#fff;color:#171717;display:flex;flex-direction:column}
+.story-create-head{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #ddd}
+.story-create-head button{border:0;background:none;font-size:19px;font-weight:800;cursor:pointer}
+.story-create-head button:last-child{color:#1877f2;font-size:14px}
+#storyUploadForm{display:flex;flex:1;flex-direction:column;gap:12px;padding:16px}
+.story-pick{flex:1;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#f4f4f4;border:1px dashed #aaa;border-radius:12px;cursor:pointer}
+.story-pick-icon{font-size:44px;color:#1877f2}
+.story-pick small{color:#777}
+.story-preview-stage{height:min(58dvh,550px);background:#111;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.story-preview-stage img,.story-preview-stage video{width:100%;height:100%;object-fit:contain}
+.story-editor-tools{display:grid;gap:12px;padding-top:12px}
+.story-editor-tools input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+.story-audience{display:flex;justify-content:space-between;padding:12px;border:1px solid #eee;border-radius:10px;font-weight:700}
+.story-audience span{font-weight:400;color:#777}
+.story-share-btn{width:100%;padding:13px;border:0;border-radius:10px;background:#1877f2;color:white;font-weight:800;cursor:pointer}
+.story-share-btn:disabled{opacity:.5}
+.story-upload-progress{height:5px;background:#ddd;border-radius:8px;overflow:hidden}
+.story-upload-progress span{display:block;width:0;height:100%;background:#1877f2;transition:width .15s}
+.story-viewer-screen{position:fixed;inset:0;background:#090909;display:grid;place-items:center;color:white}
+.story-viewer-close{position:absolute;right:15px;top:12px;z-index:5;background:#222;color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:20px}
+.story-viewer-card{position:relative;width:min(100vw,430px);height:min(100dvh,850px);background:#171717;display:flex;flex-direction:column;overflow:hidden}
+.story-progress-track{position:absolute;top:10px;left:9px;right:9px;z-index:4;display:flex;gap:4px}
+.story-progress-track span{height:3px;flex:1;background:#ffffff70;border-radius:5px;overflow:hidden}
+.story-progress-track i{display:block;height:100%;background:white}
+.story-viewer-head{position:absolute;top:23px;left:12px;right:12px;z-index:4;display:flex;align-items:center;gap:8px;text-shadow:0 1px 5px #000}
+.story-viewer-head small{opacity:.8}
+.story-avatar-mini{width:30px;height:30px;border-radius:50%;background:#ffde00;color:#111;display:grid;place-items:center;font-size:11px;font-weight:900}
+.story-media-stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;background:#111}
+.story-media-stage img,.story-media-stage video{width:100%;height:100%;object-fit:contain}
+.story-tap{position:absolute;top:0;bottom:0;width:35%;border:0;background:transparent}
+.story-tap-prev{left:0}.story-tap-next{right:0}
+.story-viewer-caption{padding:10px 14px;background:#171717}
+.story-viewer-actions{display:flex;align-items:center;gap:9px;padding:10px;background:#171717}
+.story-viewer-actions>button{border:0;background:transparent;color:white;font-size:25px}
+#storyReplyForm{flex:1;display:flex;gap:7px}
+#storyReply{min-width:0;flex:1;border:1px solid #aaa;border-radius:22px;background:transparent;color:white;padding:10px}
+#storyReplyForm button{border:0;background:transparent;color:#8bbcff;font-weight:800}
+.story-owner-tools{display:flex;gap:10px;padding:8px 12px;font-size:12px;color:#ddd}
+.story-comment-list{max-height:95px;overflow:auto;padding:0 12px;font-size:12px}
+.story-comment-list p{margin:5px 0}
+@media(min-width:600px){.story-viewer-card{border-radius:12px;height:min(92dvh,850px)}.story-create{height:min(92dvh,850px);border-radius:12px;overflow:hidden}}
+
+/* Instagram-inspired Story UI */
+#neoStoriesBar{padding-top:10px;padding-bottom:5px}
+#neoStoriesBar .story-strip{gap:14px;padding:8px 5px 12px;scrollbar-width:none}
+#neoStoriesBar .story-strip::-webkit-scrollbar{display:none}
+#neoStoriesBar .story-circle{flex:0 0 68px;width:68px;gap:5px;font-size:11px;font-weight:500}
+#neoStoriesBar .story-avatar{width:62px;height:62px;box-sizing:border-box;border-radius:50%;padding:3px;background:linear-gradient(35deg,#ffcc00,#ff3040,#c837ab,#743ad5);display:grid;place-items:center}
+#neoStoriesBar .story-avatar img{width:100%;height:100%;border:2px solid white;border-radius:50%;object-fit:cover;background:#ddd}
+#neoStoriesBar .story-own .story-plus{width:62px;height:62px;border-radius:50%;border:1px solid #ddd;background:#f5f5f5;color:#1877f2;font-size:30px;display:grid;place-items:center}
+.story-modal{padding:0!important;background:#000!important}
+.story-viewer-screen{width:100%;height:100dvh;background:#000!important}
+.story-viewer-card{width:min(100vw,430px)!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;background:#000!important;position:relative}
+.story-progress-track{top:8px!important;left:8px!important;right:8px!important;gap:3px!important}
+.story-progress-track span{height:2.5px!important;background:#ffffff55!important}
+.story-progress-track i{background:#fff!important;width:0%;transition:none}
+.story-viewer-head{top:20px!important;left:12px!important;right:48px!important}
+.story-avatar-mini{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(35deg,#ffcc00,#ff3040,#c837ab);border:2px solid #fff;font-size:11px}
+.story-media-stage{position:absolute!important;inset:0!important;display:flex;align-items:center;justify-content:center;background:#000!important}
+.story-media-stage img,.story-media-stage video{width:100%;height:100%;max-height:100%;object-fit:contain;background:#000}
+.story-tap{position:absolute;top:65px;bottom:100px;width:35%;z-index:3;border:0;background:transparent!important}
+.story-tap-prev{left:0}.story-tap-next{right:0}
+.story-viewer-caption{position:absolute;bottom:90px;left:0;right:0;background:linear-gradient(transparent,#0009)!important;padding:30px 14px 12px!important;z-index:4;pointer-events:none}
+.story-viewer-actions{position:absolute;bottom:0;left:0;right:0;z-index:5;min-height:65px;box-sizing:border-box;background:#000!important;border-top:1px solid #ffffff25;padding:10px 12px!important}
+#storyReplyForm{display:flex;flex:1;min-width:0;gap:8px}
+#storyReply{width:100%;min-width:0;box-sizing:border-box;border:1px solid #aaa;border-radius:24px;background:transparent;color:white;padding:11px 14px}
+#storyReply::placeholder{color:#ddd}
+#storyReplyForm button{border:0;background:transparent;color:#fff;font-weight:700}
+.story-owner-tools,.story-comment-list{position:relative;z-index:6;background:#111;color:#fff}
+.story-viewer-close{z-index:10!important;top:18px!important;right:10px!important;background:transparent!important}
+@media(min-width:600px){.story-viewer-card{height:min(92dvh,850px)!important;border-radius:12px!important}}
+
+/* RANZ AI — SYNTAX HIGHLIGHTING */
+body.neo #neoChat .bubble pre {
+  background: #171923;
+  color: #e6edf3;
+  border: 2px solid #111;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 12px 0;
+  line-height: 1.65;
+  font-size: 12px;
+  tab-size: 2;
+}
+
+body.neo #neoChat .bubble pre code,
+body.neo #neoChat .bubble pre code.hljs {
+  display: block;
+  background: transparent;
+  color: #e6edf3;
+  padding: 0;
+  font-family: "Fira Code", "Cascadia Code", Consolas, monospace;
+}
+
+body.neo #neoChat .bubble .hljs-comment,
+body.neo #neoChat .bubble .hljs-quote {
+  color: #89939f;
+  font-style: italic;
+}
+
+body.neo #neoChat .bubble .hljs-keyword,
+body.neo #neoChat .bubble .hljs-selector-tag,
+body.neo #neoChat .bubble .hljs-literal,
+body.neo #neoChat .bubble .hljs-name {
+  color: #ff79c6;
+}
+
+body.neo #neoChat .bubble .hljs-string,
+body.neo #neoChat .bubble .hljs-attr,
+body.neo #neoChat .bubble .hljs-template-tag,
+body.neo #neoChat .bubble .hljs-template-variable {
+  color: #a5e075;
+}
+
+body.neo #neoChat .bubble .hljs-number,
+body.neo #neoChat .bubble .hljs-symbol,
+body.neo #neoChat .bubble .hljs-bullet {
+  color: #bd93f9;
+}
+
+body.neo #neoChat .bubble .hljs-title,
+body.neo #neoChat .bubble .hljs-title.function_,
+body.neo #neoChat .bubble .hljs-function,
+body.neo #neoChat .bubble .hljs-section {
+  color: #8be9fd;
+}
+
+body.neo #neoChat .bubble .hljs-built_in,
+body.neo #neoChat .bubble .hljs-type,
+body.neo #neoChat .bubble .hljs-class .hljs-title {
+  color: #f1c76b;
+}
+
+body.neo #neoChat .bubble .hljs-variable,
+body.neo #neoChat .bubble .hljs-params,
+body.neo #neoChat .bubble .hljs-property {
+  color: #ffb86c;
+}
+
+body.neo #neoChat .bubble .hljs-meta,
+body.neo #neoChat .bubble .hljs-doctag {
+  color: #8be9fd;
+}
+
+body.neo #neoChat .bubble .hljs-addition {
+  color: #a5e075;
+  background: #193323;
+}
+
+body.neo #neoChat .bubble .hljs-deletion {
+  color: #ff7979;
+  background: #3b2028;
+}
+
+body.neo #neoChat .bubble .ai-code-copy {
+  background: #ffde00;
+  color: #111;
+  border: 2px solid #111;
+  font-weight: 900;
+  padding: 5px 10px;
+  margin-top: 8px;
+}
+
+/* RANZ NEWS */
+#ranzNewsWidget{
+ --fn-yellow:#ffde00;
+ margin:22px auto 30px;
+ padding:20px;
+ max-width:1100px;
+ color:#111;
+ background:#fff;
+ border:3px solid #111;
+ border-radius:18px;
+ box-shadow:6px 6px 0 #111;
+ overflow:hidden;
+}
+#ranzNewsWidget *{box-sizing:border-box}
+#ranzNewsWidget .fn-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;margin-bottom:18px
+}
+#ranzNewsWidget .fn-kicker{
+ font-size:10px;font-weight:900;letter-spacing:2px
+}
+#ranzNewsWidget .fn-head h2{
+ margin:5px 0;font-size:25px;font-weight:1000
+}
+#ranzNewsWidget .fn-head h2 span{
+ background:var(--fn-yellow);padding:0 5px
+}
+#ranzNewsWidget .fn-head p{
+ margin:4px 0 0;font-size:12px;color:#666
+}
+#ranzNewsWidget .fn-live{
+ flex-shrink:0;padding:7px 10px;border:2px solid #111;
+ border-radius:8px;font-size:9px;font-weight:900
+}
+#ranzNewsWidget .fn-filters{
+ display:flex;gap:8px;overflow-x:auto;padding:3px 2px 12px;
+ scrollbar-width:none
+}
+#ranzNewsWidget .fn-filters::-webkit-scrollbar{display:none}
+#ranzNewsWidget .fn-filters button,
+#ranzNewsWidget .fn-controls button{
+ flex-shrink:0;border:2px solid #111;background:#fff;
+ color:#111;border-radius:8px;padding:8px 12px;
+ font-size:10px;font-weight:900;cursor:pointer
+}
+#ranzNewsWidget .fn-filters button.active{
+ background:var(--fn-yellow);box-shadow:2px 2px 0 #111
+}
+#ranzNewsWidget .fn-carousel{overflow:hidden;width:100%}
+#ranzNewsWidget .fn-track{
+ display:flex;align-items:stretch;transition:transform .35s ease;
+ will-change:transform
+}
+#ranzNewsWidget .fn-card{
+ flex:0 0 100%;min-width:0;display:grid;
+ grid-template-columns:42% 1fr;gap:16px;
+ padding:12px;border:2px solid #111;border-radius:13px;
+ color:#111;text-decoration:none;background:#fff;
+ box-shadow:3px 3px 0 #111
+}
+#ranzNewsWidget .fn-image,
+#ranzNewsWidget .fn-no-image{
+ width:100%;height:190px;object-fit:cover;
+ border:2px solid #111;border-radius:9px;
+ background:#f1f1f1
+}
+#ranzNewsWidget .fn-no-image{
+ display:grid;place-items:center;font-weight:1000;
+ background:var(--fn-yellow);font-size:17px
+}
+#ranzNewsWidget .fn-body{
+ min-width:0;display:flex;flex-direction:column;
+ align-items:flex-start;justify-content:center;gap:10px
+}
+#ranzNewsWidget .fn-meta{display:flex;flex-wrap:wrap;gap:6px}
+#ranzNewsWidget .fn-source,
+#ranzNewsWidget .fn-category{
+ padding:5px 7px;border:1px solid #111;border-radius:5px;
+ font-size:9px;font-weight:900
+}
+#ranzNewsWidget .fn-source{background:var(--fn-yellow)}
+#ranzNewsWidget .fn-category{background:#f1f1f1}
+#ranzNewsWidget .fn-title{
+ margin:0;font-size:clamp(15px,2.2vw,21px);
+ line-height:1.35;font-weight:1000;overflow-wrap:anywhere
+}
+#ranzNewsWidget .fn-time{font-size:10px;color:#666}
+#ranzNewsWidget .fn-read{
+ margin-top:4px;font-size:10px;font-weight:1000;
+ text-decoration:underline;text-underline-offset:3px
+}
+#ranzNewsWidget .fn-controls{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin-top:16px
+}
+#ranzNewsWidget #fnCount{
+ font-size:10px;font-weight:900
+}
+#ranzNewsWidget .fn-controls button{
+ width:36px;height:34px;padding:0;font-size:22px;
+ line-height:1
+}
+#ranzNewsWidget .fn-controls button:active{
+ transform:translate(2px,2px)
+}
+#ranzNewsWidget .fn-status{
+ margin-top:12px;font-size:10px;color:#777
+}
+#ranzNewsWidget .fn-empty{
+ flex:0 0 100%;padding:35px 12px;text-align:center;
+ border:2px dashed #aaa;border-radius:10px;
+ font-size:12px;font-weight:800;color:#777
+}
+@media(max-width:600px){
+ #ranzNewsWidget{padding:14px;margin:18px 10px 25px}
+ #ranzNewsWidget .fn-head h2{font-size:21px}
+ #ranzNewsWidget .fn-live{font-size:8px;padding:6px}
+ #ranzNewsWidget .fn-card{grid-template-columns:1fr;gap:12px}
+ #ranzNewsWidget .fn-image,
+ #ranzNewsWidget .fn-no-image{height:175px}
+ #ranzNewsWidget .fn-body{gap:8px}
+}
+
+/* RANZ NEWS - COLORFUL NEO BRUTALISM */
+#ranzNewsWidget{
+ margin:12px auto 24px;
+ padding:18px;
+ background:#ffe45c;
+ border:3px solid #111;
+ box-shadow:5px 5px 0 #111;
+}
+#ranzNewsWidget .fn-head{margin-bottom:12px}
+#ranzNewsWidget .fn-live{
+ background:#ff5b9d;
+ color:#111;
+ border:2px solid #111;
+ animation:fnLiveBlink .9s steps(2,end) infinite;
+}
+@keyframes fnLiveBlink{50%{opacity:.35}}
+#ranzNewsWidget .fn-filters{display:none!important}
+#ranzNewsWidget .fn-controls{
+ margin-top:12px;
+ justify-content:flex-end;
+}
+#ranzNewsWidget .fn-controls button{display:none!important}
+#ranzNewsWidget #fnCount{
+ padding:6px 12px;
+ background:#111;color:#fff;
+ border:2px solid #111;border-radius:7px;
+}
+#ranzNewsWidget .fn-carousel{
+ overflow:hidden;
+ border:2px solid #111;
+ border-radius:12px;
+}
+#ranzNewsWidget .fn-track{
+ touch-action:pan-y;
+ user-select:none;
+ -webkit-user-select:none;
+}
+#ranzNewsWidget .fn-card{
+ flex:0 0 100%;
+ grid-template-columns:34% minmax(0,1fr);
+ gap:14px;
+ min-height:132px;
+ padding:10px;
+ border:2px solid #111;
+ border-radius:10px;
+ box-shadow:3px 3px 0 #111;
+ animation:fnCardFloat 3.2s ease-in-out infinite;
+}
+#ranzNewsWidget .fn-card:nth-child(4n+1){background:#ff79b7}
+#ranzNewsWidget .fn-card:nth-child(4n+2){background:#72e0ff}
+#ranzNewsWidget .fn-card:nth-child(4n+3){background:#a9f17b}
+#ranzNewsWidget .fn-card:nth-child(4n){background:#c5a0ff}
+#ranzNewsWidget .fn-card:nth-child(even){animation-delay:-1.6s}
+#ranzNewsWidget .fn-image,
+#ranzNewsWidget .fn-no-image{
+ height:112px;
+ min-height:112px;
+ object-fit:cover;
+ border:2px solid #111;
+ border-radius:7px;
+}
+#ranzNewsWidget .fn-body{gap:7px}
+#ranzNewsWidget .fn-source{background:#111;color:#fff}
+#ranzNewsWidget .fn-category{background:#fff;border:1px solid #111}
+#ranzNewsWidget .fn-title{
+ font-size:clamp(13px,2vw,19px);
+ line-height:1.25;
+ display:-webkit-box;
+ -webkit-line-clamp:3;
+ -webkit-box-orient:vertical;
+ overflow:hidden;
+}
+#ranzNewsWidget .fn-time{font-size:10px;color:#222}
+#ranzNewsWidget .fn-read{
+ display:inline-block;
+ padding:5px 8px;
+ background:#fff;
+ border:1.5px solid #111;
+ border-radius:5px;
+ font-size:9px;
+}
+#ranzNewsWidget .fn-status{color:#222;font-weight:800}
+@keyframes fnCardFloat{
+ 0%,100%{transform:translateY(0) rotate(0deg)}
+ 50%{transform:translateY(-4px) rotate(.25deg)}
+}
+@media(max-width:600px){
+ #ranzNewsWidget{margin:10px 10px 22px;padding:12px}
+ #ranzNewsWidget .fn-head h2{font-size:20px}
+ #ranzNewsWidget .fn-card{
+  grid-template-columns:34% minmax(0,1fr);
+  gap:10px;min-height:112px;padding:8px
+ }
+ #ranzNewsWidget .fn-image,
+ #ranzNewsWidget .fn-no-image{
+  height:96px;min-height:96px
+ }
+ #ranzNewsWidget .fn-body{gap:5px}
+ #ranzNewsWidget .fn-title{
+  font-size:13px;
+  -webkit-line-clamp:3
+ }
+ #ranzNewsWidget .fn-source,
+ #ranzNewsWidget .fn-category{font-size:8px;padding:4px 5px}
+ #ranzNewsWidget .fn-read{font-size:8px;padding:4px 6px}
+}
+
+/* NEWS SPACING + BRIGHT COLORS + THUMBNAIL DOTS */
+#ranzNewsWidget{
+ margin-top:2px !important;
+ background:#fff000 !important;
+}
+#ranzQuakeWidget{margin-bottom:0 !important}
+#ranzNewsWidget .fn-head{margin-top:0}
+#ranzNewsWidget .fn-live{display:none!important}
+#ranzNewsWidget .fn-controls{display:none!important}
+#ranzNewsWidget .fn-status{margin-top:8px}
+#ranzNewsWidget .fn-card:nth-child(5n+1){background:#ff38a8!important}
+#ranzNewsWidget .fn-card:nth-child(5n+2){background:#00dcff!important}
+#ranzNewsWidget .fn-card:nth-child(5n+3){background:#c4ff00!important}
+#ranzNewsWidget .fn-card:nth-child(5n+4){background:#ff8b19!important}
+#ranzNewsWidget .fn-card:nth-child(5n){background:#bd78ff!important}
+#ranzNewsWidget .fn-media{
+ position:relative;min-width:0;overflow:hidden;
+ border:2px solid #111;border-radius:7px;
+}
+#ranzNewsWidget .fn-media .fn-image,
+#ranzNewsWidget .fn-media .fn-no-image{
+ display:block;width:100%;height:112px;min-height:112px;
+ object-fit:cover;border:0;border-radius:0;
+}
+#ranzNewsWidget .fn-dots{
+ position:absolute;bottom:7px;left:50%;
+ transform:translateX(-50%);
+ display:flex;justify-content:center;align-items:center;
+ gap:5px;max-width:90%;overflow:hidden;
+ padding:5px 8px;background:rgba(0,0,0,.58);
+ border:1px solid rgba(255,255,255,.6);
+ border-radius:20px;
+}
+#ranzNewsWidget .fn-dot{
+ flex:0 0 6px;width:6px;height:6px;min-width:6px;
+ padding:0;border:0;border-radius:50%;
+ background:#fff;opacity:.55;
+}
+#ranzNewsWidget .fn-dot.active{
+ width:17px;flex-basis:17px;
+ border-radius:8px;background:#fff000;opacity:1;
+}
+@media(max-width:600px){
+ #ranzNewsWidget{margin-top:2px!important}
+ #ranzNewsWidget .fn-card{
+  grid-template-columns:34% minmax(0,1fr)!important;
+ }
+ #ranzNewsWidget .fn-media .fn-image,
+ #ranzNewsWidget .fn-media .fn-no-image{
+  height:96px;min-height:96px;
+ }
+}
+
+/* RANZ NEWS - TIKTOK DOTS + SMOOTH SLIDER */
+#ranzNewsWidget{
+ margin-top:0!important;
+ margin-block-start:0!important;
+}
+#ranzQuakeWidget{
+ margin-bottom:0!important;
+ margin-block-end:0!important;
+}
+#ranzNewsWidget .fn-carousel{
+ overflow:hidden;
+}
+#ranzNewsWidget .fn-track{
+ display:flex;
+ align-items:stretch;
+ transition:transform .58s cubic-bezier(.22,.75,.25,1)!important;
+ will-change:transform;
+ touch-action:pan-y;
+}
+#ranzNewsWidget .fn-card{
+ flex:0 0 100%;
+ min-width:100%;
+}
+#ranzNewsWidget .fn-visual{
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ align-self:center;
+ gap:7px;
+}
+#ranzNewsWidget .fn-media{
+ width:100%;
+ overflow:hidden;
+}
+#ranzNewsWidget .fn-media .fn-image,
+#ranzNewsWidget .fn-media .fn-no-image{
+ width:100%;
+ height:112px;
+ min-height:112px;
+ object-fit:cover;
+}
+#ranzNewsWidget .fn-dots{
+ position:static!important;
+ transform:none!important;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:5px;
+ width:100%;
+ max-width:100%;
+ overflow:visible;
+ padding:2px 0 3px;
+ margin:0;
+ background:transparent!important;
+ border:0!important;
+}
+#ranzNewsWidget .fn-dot{
+ appearance:none;
+ flex:0 0 6px;
+ width:6px;
+ min-width:6px;
+ height:6px;
+ padding:0;
+ margin:0;
+ border:0;
+ border-radius:50%;
+ background:#fff!important;
+ opacity:.38;
+ transition:width .28s ease,opacity .28s ease,transform .28s ease;
+}
+#ranzNewsWidget .fn-dot.active{
+ flex-basis:17px;
+ width:17px;
+ border-radius:8px;
+ opacity:1;
+ transform:scale(1.04);
+}
+#ranzNewsWidget .fn-card .fn-body{
+ animation:fnBodyEnter .55s cubic-bezier(.22,.75,.25,1) both;
+}
+#ranzNewsWidget .fn-media img{
+ transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s ease;
+}
+#ranzNewsWidget .fn-card:active .fn-media img{
+ transform:scale(1.035);
+}
+@keyframes fnBodyEnter{
+ from{opacity:0;transform:translate3d(12px,0,0)}
+ to{opacity:1;transform:translate3d(0,0,0)}
+}
+@media(max-width:600px){
+ #ranzNewsWidget{
+  margin-top:0!important;
+  margin-bottom:22px;
+ }
+ #ranzNewsWidget .fn-card{
+  grid-template-columns:34% minmax(0,1fr)!important;
+ }
+ #ranzNewsWidget .fn-media .fn-image,
+ #ranzNewsWidget .fn-media .fn-no-image{
+  height:96px;
+  min-height:96px;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #ranzNewsWidget .fn-track,
+ #ranzNewsWidget .fn-dot,
+ #ranzNewsWidget .fn-card .fn-body{
+  transition:none!important;
+  animation:none!important;
+ }
+}
+
+/* FINAL FIX: SWIPE + RAPATKAN JARAK GEMPA */
+#ranzNewsWidget{
+ margin-top:-18px!important;
+}
+#ranzNewsWidget .fn-carousel,
+#ranzNewsWidget .fn-track{
+ touch-action:pan-y!important;
+}
+#ranzNewsWidget .fn-track{
+ cursor:grab;
+}
+#ranzNewsWidget .fn-track:active{
+ cursor:grabbing;
+}
+#ranzNewsWidget .fn-card{
+ transition:background .35s ease,box-shadow .35s ease;
+}
+#ranzNewsWidget .fn-dot{
+ background:#fff!important;
+}
+#ranzNewsWidget .fn-dot.active{
+ background:#fff!important;
+ opacity:1!important;
+}
+@media(max-width:600px){
+ #ranzNewsWidget{
+  margin-top:-18px!important;
+ }
+}
+
+/* RANZ: QUake DAN NEWS BERDEMPETAN */
+#ranzQuakeWidget{
+  margin-bottom:-24px!important;
+}
+#ranzNewsWidget{
+  margin-top:0!important;
+  margin-block-start:0!important;
+}
+@media(max-width:600px){
+  #ranzQuakeWidget{
+    margin-bottom:-24px!important;
+  }
+  #ranzNewsWidget{
+    margin-top:0!important;
+  }
+}
+
+/* FINAL: QUake DAN NEWS BERDEMPETAN */
+#ranzQuakeWidget{
+  margin-bottom:0!important;
+  margin-block-end:0!important;
+}
+#ranzNewsWidget{
+  margin-top:-28px!important;
+  margin-block-start:-28px!important;
+}
+@media(max-width:600px){
+  #ranzNewsWidget{
+    margin-top:-28px!important;
+    margin-block-start:-28px!important;
+  }
+}
+
+/* JARAK GEMPA KE BERITA */
+#ranzNewsWidget{
+  margin-top:12px!important;
+}

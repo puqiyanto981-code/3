@@ -1,0 +1,7 @@
+/api/dashboard-stats /api__dashboard-stats 200
+/api/health /api__health 200
+/api/profile /api__profile 200
+/api/public-earthquake /api__public-earthquake 200
+/api/public-news /api__public-news 200
+/api/public-settings /api__public-settings 200
+/api/system-stats /api__system-stats 200

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RANZ · Loading</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png">
+<style>
+html,body{height:100%;margin:0;background:#050a14;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+img{width:min(52vw,220px);border-radius:28px;animation:pop .8s ease both}
+.bar{width:min(60vw,240px);height:8px;border-radius:99px;background:#1b2436;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6a3df0,#3a7bff);animation:fill 1.4s ease forwards}
+small{letter-spacing:.3em;opacity:.7;font-weight:700}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes fill{to{width:100%}}
+</style>
+</head>
+<body>
+<img src="/icons/ranz-logo.png" alt="RANZ">
+<div class="bar"><i></i></div>
+<small>RANZ</small>
+<noscript><a href="/" style="color:#fff">Lanjut ke RANZ</a></noscript>
+<script>
+setTimeout(function(){
+  try{sessionStorage.setItem('ranz_loading_pass','1')}catch(e){}
+  location.replace('/');
+},1500);
+</script>
+</body>
+</html>

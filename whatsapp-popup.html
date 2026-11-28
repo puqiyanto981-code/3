@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WA Channel Popup - Smooth Transition</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  body {
+    background-color: transparent; 
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    touch-action: none; 
+  }
+
+  /* --- OVERLAY (EFEK KACA BLUR) --- */
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); 
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px); 
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    opacity: 0;
+    animation: fadeInOverlay 0.5s ease forwards;
+    animation-delay: 0.2s; 
+  }
+
+  @keyframes fadeInOverlay { to { opacity: 1; } }
+
+  /* --- KOTAK POP-UP --- */
+  .popup-box {
+    background: #FFFFFF;
+    width: 90%;
+    max-width: 400px;
+    padding: 25px;
+    border: 4px solid #000000;
+    border-radius: 20px;
+    box-shadow: 8px 8px 0px #FFDE00; 
+    position: relative;
+    z-index: 10;
+    
+    transform: scale(0.5) translateY(50px);
+    animation: popInBox 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    animation-delay: 0.4s;
+  }
+
+  @keyframes popInBox {
+    0% { transform: scale(0.5) translateY(50px); opacity: 0; }
+    60% { transform: scale(1.05) translateY(-10px); opacity: 1; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  /* Konten Asli (Animasi pas mau pindah ke loading) */
+  #mainContent {
+    width: 100%;
+    /* Transisi buat animasi keluar (fade + scale down) */
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transform-origin: center;
+  }
+
+  /* Class tambahan buat memicu animasi keluar */
+  #mainContent.fade-out-content {
+    opacity: 0;
+    transform: scale(0.9) translateY(-10px); 
+  }
+
+  /* Ornamen Bintang */
+  .sparkle {
+    position: absolute;
+    font-size: 24px;
+    color: #FFDE00;
+    text-shadow: 2px 2px 0px #000;
+    z-index: 10;
+  }
+  .sparkle-1 { top: -15px; left: -10px; transform: rotate(-20deg); animation: floatSparkle 2s infinite alternate; }
+  .sparkle-2 { bottom: -10px; right: -10px; transform: rotate(20deg); font-size: 30px; animation: floatSparkle 2.5s infinite alternate-reverse; }
+
+  @keyframes floatSparkle {
+    0% { transform: scale(1) rotate(-20deg); }
+    100% { transform: scale(1.2) rotate(10deg); }
+  }
+
+  /* --- HEADER --- */
+  .popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px dashed #000; 
+    padding-right: 20px; 
+  }
+
+  .popup-header span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #666;
+  }
+
+  /* --- FITUR NO 4: NEON GLOW "ACTIVE" --- */
+  .live-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #E5F8E9;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 2px solid #000;
+    animation: neonGlow 1.5s infinite alternate;
+  }
+
+  @keyframes neonGlow {
+    0% { box-shadow: 0 0 2px #25D366, inset 0 0 2px #25D366; }
+    100% { box-shadow: 0 0 15px #25D366, inset 0 0 5px #25D366; }
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    background: #25D366;
+    border-radius: 50%;
+    animation: pulseDot 1.5s infinite;
+  }
+
+  @keyframes pulseDot {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { box-shadow: 0 0 0 6px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
+
+  .live-status span {
+    font-size: 10px;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: 1px;
+    margin: 0;
+    text-shadow: 0 0 5px rgba(37, 211, 102, 0.8);
+  }
+
+  /* Konten Pop-up */
+  .popup-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px; 
+    margin-bottom: 25px;
+  }
+
+  .wa-logo-wrapper {
+    position: relative;
+    flex-shrink: 0;
+    perspective: 1000px;
+  }
+
+  .wa-logo {
+    width: 50px; 
+    height: 50px;
+    filter: drop-shadow(2px 2px 0px #000);
+    animation: floatLogo 3s infinite ease-in-out;
+    transition: transform 0.1s ease-out; 
+  }
+
+  @keyframes floatLogo {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .popup-text {
+    padding-top: 2px;
+    width: 100%; 
+  }
+
+  .popup-text h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .popup-text p {
+    font-size: 13px; 
+    font-weight: 500;
+    color: #444;
+    line-height: 1.5;
+  }
+
+  /* Tombol Join */
+  .btn-wa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    background-color: #25D366; 
+    color: #000;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border: 3px solid #000;
+    border-radius: 12px;
+    box-shadow: 4px 4px 0px #000;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-wa:hover {
+    background-color: #1EBE56;
+    transform: translate(-2px, -2px); 
+    box-shadow: 6px 6px 0px #000; 
+  }
+
+  .btn-wa:active { 
+    transform: scale(0.95) translate(2px, 2px) !important; 
+    box-shadow: 0px 0px 0px #000 !important; 
+  }
+
+  .btn-wa svg {
+    width: 20px;
+    height: 20px;
+    fill: #000;
+  }
+
+  /* Efek Kilau Tombol */
+  .btn-wa::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg);
+    animation: shine 3s infinite;
+    animation-delay: 2s;
+  }
+
+  @keyframes shine {
+    0% { left: -100%; }
+    20% { left: 200%; }
+    100% { left: 200%; }
+  }
+
+  /* Tombol Close */
+  .close-btn {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: 40px;
+    height: 40px;
+    background: #FF3366;
+    color: #000;
+    border: 3px solid #000;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #000;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 9999; 
+  }
+
+  .close-btn:hover { 
+    transform: scale(1.1) rotate(90deg); 
+    background: #FF1A53;
+  }
+  .close-btn:active { 
+    transform: scale(1.1) rotate(90deg) translate(4px, 4px); 
+    box-shadow: 0px 0px 0px #000; 
+  }
+
+  /* =========================================
+     LOADING SCREEN (Tambah Animasi Masuk)
+     ========================================= */
+  .loading-screen {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #FFFFFF; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;     
+    z-index: 50; 
+    border-radius: 16px; 
+    
+    /* Setup Animasi Masuk */
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8); /* Mulai dari kecil */
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+  }
+
+  /* Pas class active ditambahin, dia bakal scale up & fade in */
+  .loading-screen.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  .circular-progress {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 15px;
+    animation: pulseGlow 1.5s infinite alternate;
+  }
+
+  @keyframes pulseGlow {
+    0% { filter: drop-shadow(0 0 5px rgba(37, 211, 102, 0.4)); }
+    100% { filter: drop-shadow(0 0 15px rgba(37, 211, 102, 0.8)); }
+  }
+
+  .circular-progress svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg); 
+  }
+
+  .circle-bg {
+    fill: none;
+    stroke: #E0E0E0;
+    stroke-width: 8;
+  }
+
+  .circle-progress {
+    fill: none;
+    stroke: #25D366; 
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 283; 
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear; 
+  }
+
+  .countdown-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+    font-weight: 700;
+    color: #000;
+  }
+
+  .loading-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: center;
+    background: #FFDE00;
+    padding: 8px 16px;
+    border: 3px solid #000;
+    border-radius: 8px;
+    box-shadow: 4px 4px 0px #000;
+    margin-bottom: 10px;
+    animation: pulseText 1s infinite alternate;
+  }
+
+  @keyframes pulseText {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+  }
+
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    background-color: #25D366;
+    border: 2px solid #000;
+    border-radius: 50%;
+    animation: bounceDot 1.4s infinite ease-in-out both;
+  }
+
+  .dot:nth-child(1) { animation-delay: -0.32s; background-color: #FF3366; }
+  .dot:nth-child(2) { animation-delay: -0.16s; background-color: #FFDE00; }
+
+  @keyframes bounceDot {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+  }
+
+  /* Efek Hancur */
+  .popup-box.hidden-instant {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.05s ease;
+  }
+
+  .overlay.fade-out {
+    animation: fadeOutBg 0.6s ease forwards;
+  }
+
+  @keyframes fadeOutBg {
+    0% { opacity: 1; backdrop-filter: blur(12px); }
+    100% { opacity: 0; backdrop-filter: blur(0px); }
+  }
+
+  #dustCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+  }
+
+  /* Konfeti Awal */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #FFDE00;
+    border: 2px solid #000;
+    z-index: 1;
+    opacity: 0;
+    animation: explode 1.2s ease-out forwards;
+    animation-delay: 0.6s;
+  }
+
+  .c-1 { left: 20%; top: 40%; background-color: #FFDE00; }
+  .c-2 { right: 20%; top: 30%; background-color: #25D366; border-radius: 50%; }
+  .c-3 { left: 30%; bottom: 20%; background-color: #FF3366; }
+  .c-4 { right: 30%; bottom: 10%; background-color: #00D2FF; width: 8px; height: 8px; }
+
+  @keyframes explode {
+    0% { transform: scale(0) translate(0, 0) rotate(0deg); opacity: 1; }
+    100% { transform: scale(1) translate(var(--tx), var(--ty)) rotate(360deg); opacity: 0; }
+  }
+
+  .c-1 { --tx: -50px; --ty: -80px; }
+  .c-2 { --tx: 60px; --ty: -100px; }
+  .c-3 { --tx: -80px; --ty: 50px; }
+  .c-4 { --tx: 70px; --ty: 80px; }
+
+  /* Animasi Getar */
+  @keyframes shakeBox {
+    0% { transform: scale(1) translateX(0); }
+    25% { transform: scale(1) translateX(-10px); }
+    50% { transform: scale(1) translateX(10px); }
+    75% { transform: scale(1) translateX(-10px); }
+    100% { transform: scale(1) translateX(0); }
+  }
+
+</style>
+</head>
+<body>
+
+  <canvas id="dustCanvas"></canvas>
+
+  <div class="overlay" id="waPopup">
+    <div class="popup-box" id="popupBox">
+      
+      <div class="confetti c-1"></div>
+      <div class="confetti c-2"></div>
+      <div class="confetti c-3"></div>
+      <div class="confetti c-4"></div>
+
+      <div class="close-btn" id="closePopup">×</div>
+
+      <div id="mainContent">
+        <div class="sparkle sparkle-1">✦</div>
+        <div class="sparkle sparkle-2">✦</div>
+
+        <div class="popup-header">
+          <span>Undangan Eksklusif</span>
+          <div class="live-status">
+            <div class="live-dot"></div>
+            <span>ACTIVE</span>
+          </div>
+        </div>
+
+        <div class="popup-content">
+          <div class="wa-logo-wrapper">
+            <svg class="wa-logo" id="waLogo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="waGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#5EE074"/>
+                  <stop offset="100%" stop-color="#20B038"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="512" height="512" rx="120" ry="120" fill="url(#waGrad)"/>
+              <path fill="#FFFFFF" d="M256.064 112.286c-79.328 0-143.77 64.442-143.77 143.77 0 25.347 6.564 49.105 18.017 69.755L112.286 399.65l76.025-19.943c19.802 10.803 42.432 16.966 66.753 16.966 79.328 0 143.77-64.442 143.77-143.77 0-79.328-64.442-143.77-143.77-143.77zm0 262.593c-21.036 0-41.168-5.607-59.128-16.176l-4.243-2.514-43.83 11.495 11.63-42.72-2.75-4.41c-11.603-18.643-17.733-40.056-17.733-62.498 0-64.216 52.243-116.458 116.458-116.458 64.217 0 116.46 52.243 116.46 116.458 0 64.217-52.243 116.46-116.46 116.46z"/>
+              <path fill="#FFFFFF" d="M221.156 192.215c-2.633-5.854-5.396-5.97-7.896-6.075-2.048-.084-4.387-.08-6.73-.08-2.34 0-6.147.877-9.367 4.39-3.22 3.512-12.285 11.998-12.285 29.28 0 17.28 12.572 34.005 14.327 36.352 1.755 2.347 24.34 38.36 59.638 52.214 29.348 11.52 35.32 9.23 41.693 8.643 6.374-.586 20.56-8.393 23.457-16.5 2.896-8.11 2.896-15.066 2.028-16.5-.868-1.436-3.18-2.302-6.654-4.04-3.474-1.736-20.56-10.14-23.745-11.3-3.183-1.158-5.503-1.736-7.82 1.736-2.317 3.473-8.97 11.29-10.995 13.605-2.025 2.315-4.05 2.604-7.525.87-3.474-1.735-14.68-5.41-27.96-17.258-10.328-9.23-17.29-20.62-19.318-24.093-2.027-3.473-2.007-5.11-.293-7.425 1.714-2.315 3.474-5.4 5.212-8.11 1.737-2.71 2.315-4.63 3.474-7.714 1.158-3.084.58-5.787-.58-8.11-1.158-2.322-8.282-19.95-9.73-29.34z"/>
+            </svg>
+          </div>
+          
+          <div class="popup-text">
+            <h3>Gabung Channel WhatsApp</h3>
+            <p>MASUK CHANNEL UNTUK INFORMASI UPDATE, DLL.</p>
+          </div>
+        </div>
+
+        <div class="popup-action-area">
+          <a href="#" class="btn-wa" id="btnJoin">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            MASUK CHANNEL
+          </a>
+        </div>
+      </div>
+
+      <div class="loading-screen" id="loadingScreen">
+        <div class="circular-progress">
+          <svg>
+            <circle class="circle-bg" cx="50" cy="50" r="45"></circle>
+            <circle class="circle-progress" id="progressCircle" cx="50" cy="50" r="45"></circle>
+          </svg>
+          <div class="countdown-number" id="countdownNumber">5</div>
+        </div>
+        <div class="loading-text">TUNGGU SEBENTAR YAA</div>
+        <div class="dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const popupOverlay = document.getElementById('waPopup');
+    const popupBox = document.getElementById('popupBox');
+    const btnClose = document.getElementById('closePopup');
+    const btnJoin = document.getElementById('btnJoin');
+    const loadingScreen = document.getElementById('loadingScreen');
+    const countdownNumber = document.getElementById('countdownNumber');
+    const progressCircle = document.getElementById('progressCircle');
+    const mainContent = document.getElementById('mainContent');
+    const canvas = document.getElementById('dustCanvas');
+    const ctx = canvas.getContext('2d');
+    const waLogo = document.getElementById('waLogo');
+
+    // --- FITUR GYROSCOPE (LOGO GOYANG) ---
+    if (window.DeviceOrientationEvent) {
+      window.addEventListener('deviceorientation', function(event) {
+        let gamma = event.gamma || 0;
+        let beta = event.beta || 0;
+        
+        let maxRotate = 15;
+        let rotateY = (gamma / 90) * maxRotate; 
+        let rotateX = (beta / 180) * maxRotate; 
+
+        waLogo.style.transform = `rotateY(${rotateY}deg) rotateX(${-rotateX}deg)`;
+      });
+    }
+
+    // Riwayat browser dikelola halaman utama; popup tidak menjebak tombol Back.
+function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    let particles = [];
+    let animationFrameId;
+    let isAnimating = false;
+    let countdownInterval;
+
+    const circleLength = 283; 
+
+    function triggerDisintegrate() {
+      const rect = popupBox.getBoundingClientRect();
+      
+      popupBox.classList.add('hidden-instant');
+      loadingScreen.classList.remove('active');
+
+      canvas.style.display = 'block';
+      particles = [];
+
+      const cols = 15; 
+      const rows = 25; 
+      const pWidth = rect.width / cols;
+      const pHeight = rect.height / rows;
+
+      for (let i = 0; i < cols; i++) {
+        for (let j = 0; j < rows; j++) {
+          const colors = ['#FFFFFF', '#FFFFFF', '#FFDE00', '#25D366', '#FF3366'];
+          const color = colors[Math.floor(Math.random() * colors.length)];
+
+          const startX = rect.left + (i * pWidth);
+          const startY = rect.top + (j * pHeight);
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          
+          const angle = Math.atan2(startY - centerY, startX - centerX);
+          const force = Math.random() * 25 + 15; 
+          
+          particles.push({
+            x: startX,
+            y: startY,
+            w: pWidth + 1.5, 
+            h: pHeight + 1.5,
+            color: color,
+            vx: Math.cos(angle) * force + (Math.random() * 6 - 3), 
+            vy: Math.sin(angle) * force - 8, 
+            rot: 0,
+            vRot: (Math.random() - 0.5) * 0.8, 
+            opacity: 1
+          });
+        }
+      }
+
+      isAnimating = true;
+      animateDust();
+
+      setTimeout(() => {
+        popupOverlay.classList.add('fade-out');
+      }, 300);
+
+      setTimeout(() => {
+        popupOverlay.style.display = 'none';
+        canvas.style.display = 'none';
+        isAnimating = false;
+        particles = [];
+        history.replaceState(null, '', window.location.href);
+        try {
+          window.parent.postMessage({ type: 'wa-popup-closed' }, window.location.origin);
+        } catch (_) {}
+      }, 1200);
+    }
+
+    function animateDust() {
+      if (!isAnimating) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.6; 
+        p.vx *= 0.94; 
+        p.rot += p.vRot;
+        p.opacity -= 0.015; 
+
+        ctx.save();
+        ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = p.color;
+
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+
+      particles = particles.filter(p => p.opacity > 0);
+
+      if (particles.length > 0) {
+        animationFrameId = requestAnimationFrame(animateDust);
+      }
+    }
+
+    // --- LOGIKA TOMBOL X (DENGAN ANIMASI PINDAH HALAMAN) ---
+    btnClose.addEventListener('click', () => {
+      // Cegah double click
+      if(loadingScreen.classList.contains('active')) return;
+
+      // 1. Sembunyiin Tombol X langsung
+      btnClose.style.display = 'none';
+
+      // 2. Mulai animasi konten asli (mengecil & memudar)
+      mainContent.classList.add('fade-out-content');
+      
+      // 3. Tunggu 400ms (biar animasi fade-out konten kelar), baru munculin loading
+      setTimeout(() => {
+        loadingScreen.classList.add('active');
+        
+        // Mulai hitung mundur setelah loading muncul
+        let timeLeft = 5;
+        countdownNumber.innerText = timeLeft;
+        
+        progressCircle.style.strokeDashoffset = 0;
+
+        countdownInterval = setInterval(() => {
+          timeLeft--;
+          countdownNumber.innerText = timeLeft;
+
+          let offset = ((5 - timeLeft) / 5) * circleLength;
+          progressCircle.style.strokeDashoffset = offset;
+
+          if (timeLeft <= 0) {
+            clearInterval(countdownInterval);
+            triggerDisintegrate();
+          }
+        }, 1000);
+        
+      }, 400); // 400ms = durasi transisi CSS #mainContent
+    });
+
+    fetch('/api/public-settings', { cache: 'no-store' })
+      .then(response => {
+        if (!response.ok) throw new Error('Pengaturan channel gagal dimuat');
+        return response.json();
+      })
+      .then(settings => {
+        if (settings.status === true && typeof settings.waChannelUrl === 'string'
+            && /^https:\/\/whatsapp\.com\/channel\/[A-Za-z0-9]+$/.test(settings.waChannelUrl)) {
+          btnJoin.href = settings.waChannelUrl;
+          btnJoin.target = '_blank';
+          btnJoin.rel = 'noopener noreferrer';
+        } else {
+          btnJoin.setAttribute('aria-disabled', 'true');
+          btnJoin.style.opacity = '0.55';
+        }
+      })
+      .catch(() => {
+        btnJoin.setAttribute('aria-disabled', 'true');
+        btnJoin.style.opacity = '0.55';
+      });
+
+    btnJoin.addEventListener('click', (e) => {
+      if (!btnJoin.href || btnJoin.getAttribute('aria-disabled') === 'true'
+          || btnJoin.getAttribute('href') === '#') {
+        e.preventDefault();
+        return;
+      }
+      triggerDisintegrate();
+    });
+  </script>
+
+</body>
+</html>
